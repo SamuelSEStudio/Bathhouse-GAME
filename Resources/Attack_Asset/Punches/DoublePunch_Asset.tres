@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://bliwqrodkcwer"]
+
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="1_ao8xh"]
+[ext_resource type="Resource" uid="uid://cwfac2h8jdxdf" path="res://Resources/Attack_gameplay_data/Punches/DoublePunch.tres" id="1_um545"]
+[ext_resource type="Resource" uid="uid://chrk0xf83jr1f" path="res://Resources/attackHitbox/LHand.tres" id="2_um545"]
+[ext_resource type="Resource" uid="uid://bcgpyvh8w3b4y" path="res://Resources/attackHitbox/RHand.tres" id="3_hvrag"]
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="4_iiuqo"]
+[ext_resource type="Script" uid="uid://2xpwuybyjs7v" path="res://Scripts/Game-Wide/Combat/AttackHitDefinition.gd" id="5_hvrag"]
+
+[resource]
+script = ExtResource("4_iiuqo")
+move = &"DoublePunch"
+data = ExtResource("1_um545")
+hits = Array[ExtResource("5_hvrag")]([null, null])
+hitboxes = Array[ExtResource("1_ao8xh")]([ExtResource("2_um545"), ExtResource("3_hvrag")])
+bone_names = PackedStringArray()
+metadata/_custom_type_script = "uid://12yoflxygl6j"

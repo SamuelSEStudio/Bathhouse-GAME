@@ -74,6 +74,9 @@ enum ServiceType {
 @export var default_schedule_id: StringName = &""
 @export var uses_world_schedule: bool = true
 
+@export_group("Quest Hooks")
+@export var quests_to_start_on_interact: Array[StringName] = []
+
 @export_group("Shop / Service - Future Container")
 @export var service_type: ServiceType = ServiceType.NONE
 @export var service_id: StringName = &""

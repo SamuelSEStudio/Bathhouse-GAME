@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCSchedulePackage" format=3]
+
+[ext_resource type="Script" path="res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd" id="1_package"]
+
+[resource]
+script = ExtResource("1_package")
+package_id = &"store_owner_emergency_closure"
+display_name = "Store Emergency Closure"
+priority = 110
+valid_time_blocks_mask = 2
+location_id = &"corner_store_morning"
+activity_id = &"handling_store_emergency"
+idle_animation = &"Conter_Enter"
+schedule_contexts = Array[StringName]([&"shop_emergency_closed", &"shop_closed"])
+can_interact = true
+service_available = false
+required_story_flags = Array[StringName]([&"store_emergency_closed"])
+metadata/_custom_type_script = "res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd"

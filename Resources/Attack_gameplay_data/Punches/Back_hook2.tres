@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bflc4pvdqvifs"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_ucv3d"]
+
+[resource]
+script = ExtResource("1_ucv3d")
+name = &"lowcut_l"
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

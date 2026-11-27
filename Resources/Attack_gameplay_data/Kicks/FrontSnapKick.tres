@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://nfvndq62tajm"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_3gqt3"]
+
+[resource]
+script = ExtResource("1_3gqt3")
+name = &"FrontSnap"
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

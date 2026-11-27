@@ -28,16 +28,17 @@ func _connect_existing_hitboxes() -> void:
 	var nodes: Array[Node] = get_tree().get_nodes_in_group(hitbox_group)
 	for n in nodes:
 		var hb: HitBox = n as HitBox
-		if hb != null and not hb.hit_landed.is_connected(_on_hit_landed):
-			hb.hit_landed.connect(_on_hit_landed)
+		if hb != null and not hb.hit_resolved.is_connected(_on_hit_resolved):
+			hb.hit_resolved.connect(_on_hit_resolved)
 
 func _on_node_added(node: Node) -> void:
 	var hb: HitBox = node as HitBox
-	if hb != null and not hb.hit_landed.is_connected(_on_hit_landed):
-		hb.hit_landed.connect(_on_hit_landed)
+	if hb != null and not hb.hit_resolved.is_connected(_on_hit_resolved):
+		hb.hit_resolved.connect(_on_hit_resolved)
 
-func _on_hit_landed(hitbox: HitBox, target: HurtBox, world_pos: Vector3) -> void:
-	var a: AttackData = hitbox.data
+func _on_hit_resolved(_hitbox: HitBox, _target: HurtBox, context: HitContext) -> void:
+	var a: AttackData = context.attack
+	var world_pos := context.world_contact
 
 	# --- HITSTOP ---
 	if enable_hitstop:

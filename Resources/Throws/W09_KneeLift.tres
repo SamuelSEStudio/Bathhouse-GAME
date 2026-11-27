@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ThrowMoveSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Combat/ThrowMoveSettings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attacker_animation = &"throws/w09_knee_strike"
+victim_animation = &"throws/w09_strike_and_lift_drop"
+start_time = 0.0
+contact_time = 0.4
+impact_time = 3.5
+end_time = 5.8
+damage = 30

@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://dl66fhsx3ire"]
+
+[ext_resource type="PackedScene" uid="uid://bfdjy2iww0c8f" path="res://Scenes/Prototype-models/stairs.tscn" id="1_viryw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_viryw"]
+size = Vector3(6.0625, 3.9764404, 0.07208252)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e7rdd"]
+size = Vector3(1.9286499, 1.8070679, 0.1574707)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blqjs"]
+size = Vector3(2.9925537, 5.9594116, 0.13000488)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fgaav"]
+size = Vector3(4.997406, 5.0763855, 0.10272217)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6lah5"]
+size = Vector3(1.1220093, 3.673767, 0.10876465)
+
+[node name="Node3D" type="Node3D" unique_id=102881229]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1327689355]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=939044433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.4989314, 4.5578613)
+size = Vector3(7, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D2" unique_id=945208568]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=477900535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013671875, 1.0380249, 0.032196045)
+shape = SubResource("BoxShape3D_viryw")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="." unique_id=1203933553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8314209, 4.4810896, 4.5578613)
+size = Vector3(5.4072266, 3, 0.115722656)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1029003660]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.487145, 1.4989314, 3.618823)
+size = Vector3(2, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D4" unique_id=90396402]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D4/StaticBody3D" unique_id=411957119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021087646, 0.12857056, -0.0057373047)
+shape = SubResource("BoxShape3D_e7rdd")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1765343001]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.487145, 1.4989314, 0.49627423)
+size = Vector3(2, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D5" unique_id=1004110850]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D5/StaticBody3D" unique_id=947621112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021087646, 0.097169876, -0.0057373047)
+shape = SubResource("BoxShape3D_e7rdd")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="." unique_id=1911778380]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.487145, 2.71524, 2.4962742)
+size = Vector3(2, 0.5673828, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D24" unique_id=312126450]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D24/StaticBody3D" unique_id=1833567280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021087646, 0.097169876, -0.0057373047)
+shape = SubResource("BoxShape3D_e7rdd")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1071989564]
+transform = Transform3D(-0.9989832, 0, 0.04508406, 0, 1, 0, -0.04508406, 0, -0.9989832, 1.5326617, 1.5028377, -0.48004246)
+size = Vector3(2, 3.0078125, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D6" unique_id=1282053643]
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=206437204]
+transform = Transform3D(-0.9999993, 0, -0.0012042373, 0, 1, 0, 0.0012042373, 0, -0.9999993, -1.9768472, 0.9989314, -1.4259299)
+size = Vector3(5, 2, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D7" unique_id=1633068199]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D7/StaticBody3D" unique_id=1633398679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02801454, 1.995697, 0.03814614)
+shape = SubResource("BoxShape3D_blqjs")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=1356509429]
+transform = Transform3D(-0.9999993, 0, -0.0012042373, 0, 1, 0, 0.0012042373, 0, -0.9999993, -2.3181558, 2.9989314, -1.4255189)
+size = Vector3(4.2852783, 2, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D11" unique_id=1039224068]
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="." unique_id=452227634]
+transform = Transform3D(-0.9999993, 0, -0.0012042373, 0, 1, 0, 0.0012042373, 0, -0.9999993, -2.3284097, 5.9989314, -1.4255065)
+size = Vector3(4.305786, 4, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D16" unique_id=1407348876]
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=121798890]
+transform = Transform3D(-0.0012041937, 0, 0.9999993, 0, 1, 0, -0.9999993, 0, -0.0012041937, -0.10952472, 3.9427915, 0.25339738)
+size = Vector3(1.4385986, 2, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D12" unique_id=1498543205]
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="." unique_id=1872124384]
+transform = Transform3D(0.9999982, 0.001834083, -0.00048855727, -0.0018340836, 0.99999833, -6.5787526e-07, 0.0004885553, 1.5388596e-06, 0.9999999, -1.2484252, 4.999186, 0.93547124)
+size = Vector3(0.6232605, 2, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D19" unique_id=394609295]
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="." unique_id=336953220]
+transform = Transform3D(-0.0012041937, 0, 0.9999993, 0, 1, 0, -0.9999993, 0, -0.0012041937, -0.11010146, 6.3597713, -0.22554517)
+size = Vector3(2.3964844, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D17" unique_id=2085824661]
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="." unique_id=1324624038]
+transform = Transform3D(-0.0064902096, 0.00046431576, 0.99997884, 0.007278126, 0.9999734, -0.00041709628, -0.9999525, 0.007275266, -0.006493415, -4.492161, 6.498918, -0.22190754)
+size = Vector3(2.3964844, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D18" unique_id=125507758]
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="." unique_id=138108382]
+transform = Transform3D(0.0072781267, 0.9999734, -0.00041714, 0.006490209, -0.00046435947, -0.99997884, -0.9999525, 0.007275266, -0.006493415, -2.320548, 5.9256325, -0.21961004)
+size = Vector3(2.3964844, 4.368408, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D23" unique_id=1902560606]
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="." unique_id=1010802481]
+transform = Transform3D(-0.9999993, 0, -0.0012042373, 0, 1, 0, 0.0012042373, 0, -0.9999993, 0.01524663, 4.4747615, 1.0069032)
+size = Vector3(1.8190918, 2.9516602, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D13" unique_id=1460280852]
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=299342493]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.4954605, 1.5299373, 1.55267)
+size = Vector3(6.064087, 3.0620117, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D3" unique_id=124690078]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D3/StaticBody3D" unique_id=1510607629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015625, 1.0380249, 0.032196045)
+shape = SubResource("BoxShape3D_viryw")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=325246277]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.4954605, 4.4989314, 1.55267)
+size = Vector3(6.064087, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D10" unique_id=1875004162]
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="." unique_id=493677315]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8921039, 4.4989314, 2.7637143)
+size = Vector3(3.6419983, 3, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D15" unique_id=527447219]
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=1272577753]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, -0.9954605, 2.9436116, 2.0847135)
+size = Vector3(5, 7, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D8" unique_id=870124467]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D8/StaticBody3D" unique_id=1345810910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018934727, -0.018997224, 0.044463873)
+shape = SubResource("BoxShape3D_fgaav")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="." unique_id=719490186]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, -1.8382912, 6.0077534, 3.571652)
+size = Vector3(2.026123, 5.39209, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D21" unique_id=188864607]
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="." unique_id=186682523]
+transform = Transform3D(0.00067673106, 0.99999976, -0.00032353654, 0.00028632893, 0.0003233574, 0.9999999, 0.99999976, -0.0006768166, -0.0002861265, -1.8356886, 6.0077534, 1.970181)
+visible = false
+size = Vector3(2.0858765, 5.36792, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D22" unique_id=2092336558]
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1298678815]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, -2.3223772, 2.9436116, -0.84259367)
+size = Vector3(1.1453857, 4.244873, 0.115722656)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D9" unique_id=977515643]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D9/StaticBody3D" unique_id=1962791340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024993896, 0.26510572, -0.00014233589)
+shape = SubResource("BoxShape3D_6lah5")
+
+[node name="stairs" parent="." unique_id=513235297 instance=ExtResource("1_viryw")]
+transform = Transform3D(-0.009809647, 0, 1.662773, 0, 1.43, 0, -0.49296153, 0, -0.033088215, 1.495121, 0, -1.0174083)
+
+[node name="stairs2" parent="." unique_id=138919024 instance=ExtResource("1_viryw")]
+transform = Transform3D(0.49890125, 0, 0.019697085, 0, 1.5552803, 0, -0.009927822, 0, 0.9898344, -3.9043286, 2.8883505, 1.9975778)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1353804493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4874213, 1.1776516)

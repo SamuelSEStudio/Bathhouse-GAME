@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Tools/cinematic_interactable.gd" id="1_cinematic"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cinematic"]
+size = Vector3(1, 1, 1)
+
+[node name="CinematicInteractable" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_cinematic")
+player_marker_path = NodePath("PlayerMarker")
+interaction_camera_path = NodePath("InteractionCamera")
+object_animation_player_path = NodePath("AnimationPlayer")
+audio_player_path = NodePath("InteractionAudio")
+
+[node name="VisualMount" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_cinematic")
+
+[node name="PlayerMarker" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.25)
+
+[node name="InteractionCamera" type="Camera3D" parent="."]
+position = Vector3(0, 1.5, 2)
+rotation = Vector3(-0.15, 0, 0)
+current = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="InteractionAudio" type="AudioStreamPlayer3D" parent="."]

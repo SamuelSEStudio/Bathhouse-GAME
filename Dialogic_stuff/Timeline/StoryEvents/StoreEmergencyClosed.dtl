@@ -1,0 +1,6 @@
+[style]
+do GameManager.change_dialogue_cam("npc_close")
+StoreOwner: Sorry, no sales right now. I had to close while I sorted out a problem in the stockroom.
+Player: Looks like you have it under control now.
+StoreOwner: I do. Give me a moment and I will reopen.
+[signal arg_type="1" arg="{\"story_event_action\":\"end\",\"event_id\":\"store_emergency_closed\"}"]

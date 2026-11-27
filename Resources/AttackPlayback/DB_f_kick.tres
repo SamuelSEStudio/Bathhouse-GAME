@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackPlaybackSettings" format=3 uid="uid://cfvvcc23sl0gg"]
+
+[ext_resource type="Script" uid="uid://tuhcc37quqwl" path="res://Scripts/Game-Wide/Combat/PlaybackForwardMotion.gd" id="1_kgnaw"]
+[ext_resource type="Script" uid="uid://bdqeao8vo1arx" path="res://Scripts/Game-Wide/Combat/AttackPlaybackSettings.gd" id="1_opcwo"]
+
+[sub_resource type="Resource" id="Resource_kgnaw"]
+script = ExtResource("1_kgnaw")
+distance = 0.62
+end_fraction = 0.1
+metadata/_custom_type_script = "uid://tuhcc37quqwl"
+
+[resource]
+script = ExtResource("1_opcwo")
+start_time = 0.44
+end_time = 1.89
+playback_speed = 1.2
+duration_override = -1.0
+forward_motion = SubResource("Resource_kgnaw")
+metadata/_custom_type_script = "uid://bdqeao8vo1arx"

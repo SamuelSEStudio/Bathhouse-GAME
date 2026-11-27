@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cajmrno8wry3q"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_218mt"]
+
+[resource]
+script = ExtResource("1_218mt")
+name = &"Jab"
+hitstun_frames = 6
+knockback = Vector3(0.1, 0.3, 0)
+hit_strength = 2
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

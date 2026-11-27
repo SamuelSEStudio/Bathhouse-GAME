@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCSchedulePackage" format=3]
+
+[ext_resource type="Script" path="res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd" id="1_package"]
+
+[resource]
+script = ExtResource("1_package")
+package_id = &"store_owner_festival_day"
+display_name = "Store Owner Festival Stall"
+priority = 100
+valid_time_blocks_mask = 2
+location_id = &"store_owner_festival_stall"
+activity_id = &"festival_shopkeeping"
+idle_animation = &"Sword_Attack_Standing"
+schedule_contexts = Array[StringName]([&"festival_day", &"festival_stall", &"special_shop_open"])
+service_available = true
+required_story_flags = Array[StringName]([&"festival_day"])
+metadata/_custom_type_script = "res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd"

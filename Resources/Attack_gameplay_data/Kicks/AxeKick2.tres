@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://chlg8s8apjx6r"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_xyfeo"]
+
+[resource]
+script = ExtResource("1_xyfeo")
+name = &"AxeKick2"
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

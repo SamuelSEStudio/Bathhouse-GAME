@@ -18,7 +18,8 @@ enum EncounterOutcome {
 	RETRY_ENCOUNTER,
 	RETURN_TO_MAP,
 	LOAD_SCENE,
-	CONTINUE
+	CONTINUE,
+	EXIT_TRAINING_FLOW
 }
 
 @export_group("Identity")
@@ -39,6 +40,10 @@ enum EncounterOutcome {
 
 @export var on_win: EncounterOutcome = EncounterOutcome.CONTINUE
 @export var on_loss: EncounterOutcome = EncounterOutcome.GAME_OVER
+
+@export_group("Story Flags")
+@export var flags_set_on_win: Array[StringName] = []
+@export var flags_set_on_loss: Array[StringName] = []
 
 @export_group("Timelines")
 @export var play_intro_timeline: bool = false
@@ -144,6 +149,7 @@ func _on_enemy_died(enemy: Combatant) -> void:
 
 	if not defeated_enemies.has(enemy):
 		defeated_enemies.append(enemy)
+		_notify_quest_enemy_defeated(enemy)
 
 	if _has_met_win_condition():
 		await _resolve_win()
@@ -165,6 +171,8 @@ func _has_met_win_condition() -> bool:
 
 func _resolve_win() -> void:
 	end_encounter()
+	_notify_quest_encounter_won()
+	_set_story_flags(flags_set_on_win)
 
 	await _wait_result_delay()
 
@@ -176,6 +184,7 @@ func _resolve_win() -> void:
 
 func _resolve_loss() -> void:
 	end_encounter()
+	_set_story_flags(flags_set_on_loss)
 
 	await _wait_result_delay()
 
@@ -209,6 +218,9 @@ func _apply_outcome(outcome: EncounterOutcome, was_win: bool) -> void:
 			print("You HAVE WON!!")
 			return
 
+		EncounterOutcome.EXIT_TRAINING_FLOW:
+			TrainingFlow.exit_training()
+
 		EncounterOutcome.GAME_OVER:
 			_load_scene(game_over_scene)
 
@@ -231,3 +243,55 @@ func _load_scene(scene_path: String) -> void:
 		return
 
 	get_tree().change_scene_to_file(scene_path)
+
+
+func _set_story_flags(flag_names: Array[StringName]) -> void:
+	if flag_names.is_empty():
+		return
+
+	var world_state: WorldState = get_tree().root.get_node_or_null("World_State") as WorldState
+	if world_state == null:
+		push_warning("EncounterBase: Could not find World_State to set encounter story flags.")
+		return
+
+	for flag_name: StringName in flag_names:
+		if flag_name != &"":
+			world_state.set_story_flag(flag_name, true)
+
+
+func _notify_quest_enemy_defeated(enemy: Combatant) -> void:
+	var enemy_id: StringName = _get_enemy_quest_id(enemy)
+	if enemy_id == &"":
+		return
+
+	_notify_quest_event(QuestEnums.ObjectiveType.DEFEAT_ENEMY, enemy_id)
+
+
+func _notify_quest_encounter_won() -> void:
+	if encounter_id == &"":
+		return
+
+	_notify_quest_event(QuestEnums.ObjectiveType.WIN_ENCOUNTER, encounter_id)
+
+
+func _notify_quest_event(
+	objective_type: QuestEnums.ObjectiveType,
+	target_id: StringName,
+	amount: int = 1
+) -> void:
+	var quest_manager: Node = get_tree().root.get_node_or_null("QuestManager")
+	if quest_manager != null and quest_manager.has_method("notify_event"):
+		quest_manager.call("notify_event", objective_type, target_id, amount)
+
+
+func _get_enemy_quest_id(enemy: Combatant) -> StringName:
+	if enemy == null:
+		return &""
+
+	if enemy.has_method("get_quest_id"):
+		return StringName(String(enemy.call("get_quest_id")))
+
+	if enemy.body != null:
+		return StringName(enemy.body.name)
+
+	return StringName(enemy.name)

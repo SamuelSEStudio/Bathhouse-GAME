@@ -2,6 +2,7 @@ extends Node
 
 @export 
 var starting_state: State
+@export var debug_transitions: bool = false
 
 var current_state: State
 #Intialise state machine -> get parent var and set for each child.
@@ -24,7 +25,8 @@ func change_state(new_state: State, payload: Variant = null)-> void:
 		
 	current_state = new_state
 	current_state.enter(payload)
-	print(current_state)
+	if debug_transitions:
+		print(current_state)
 	#TODO sometimes blockstate doesnt seem to work.
 	
 #Pass through functions for the Player to call.

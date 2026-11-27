@@ -36,16 +36,8 @@ func _has_movement_input() -> bool:
 	return left or right or fwd or back
 	
 func process_input(event: InputEvent) -> State:
-	
-	var left: bool = Input.is_action_pressed("Left")
-	var right: bool = Input.is_action_pressed("Right")
-	var fwd: bool = Input.is_action_pressed("Forward")
-	var back: bool = Input.is_action_pressed("Backward")
 	var punch: bool = Input.is_action_just_pressed("Punch")
 	var kick: bool = Input.is_action_just_pressed("Kick")
-	
-	var has_lr: bool = left or right
-	var has_fb: bool = fwd or back
 	
 	if punch:
 		combo_ref.push_punch()
@@ -59,8 +51,29 @@ func process_input(event: InputEvent) -> State:
 		return jump_state
 	#if Input.is_action_just_pressed("Guard"):
 		#return dodge_state
-	
-		# No diagonals allowed: if both axes are down, prefer sidestep
+
+	return get_movement_state()
+
+
+func get_movement_state() -> State:
+	# Read held directions without requiring a new input event after an action ends.
+	var left: bool = Input.is_action_pressed("Left")
+	var right: bool = Input.is_action_pressed("Right")
+	var fwd: bool = Input.is_action_pressed("Forward")
+	var back: bool = Input.is_action_pressed("Backward")
+	var has_lr: bool = left or right
+	var has_fb: bool = fwd or back
+	var p: Player = player as Player
+	var use_orbit_controls: bool = p != null and p.is_orbit_target_relative_combat()
+
+	if use_orbit_controls:
+		if has_fb and (fwd != back):
+			return forward_state if fwd else backward_state
+		if has_lr and (left != right):
+			return sidestep_stateI if left else sidestep_stateO
+		return null
+
+	# No diagonals allowed: if both axes are down, prefer sidestep
 	if has_fb and (fwd != back):
 		return sidestep_stateI if fwd else sidestep_stateO
 	if has_lr and (left != right):
@@ -75,7 +88,7 @@ func process_physics(delta: float) -> State:
 	
 	if !player.is_on_floor():
 		return fall_state
-	return null
+	return get_movement_state()
 	
 func process_frame(delta: float) -> State:
 	var p: Player = player as Player

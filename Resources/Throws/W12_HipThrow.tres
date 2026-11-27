@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ThrowMoveSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Combat/ThrowMoveSettings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attacker_animation = &"throws/w12_hip_throw"
+victim_animation = &"throws/w12_slammed_face_down"
+start_time = 0.45
+contact_time = 0.85
+impact_time = 2.95
+end_time = 3.65
+damage = 24
+victim_motion = PackedVector3Array(0.85, 0.7, 0, 1.7, 0.55, 0, 2.1, 0.25, 0.05, 2.5, -0.2, 0.1, 2.95, -0.95, 0.1)

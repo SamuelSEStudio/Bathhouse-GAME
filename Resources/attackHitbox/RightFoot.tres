@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackHitboxSettings" format=3 uid="uid://dq5bkq3cgvnt3"]
+
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="1_p58si"]
+
+[resource]
+script = ExtResource("1_p58si")
+bone_names = PackedStringArray()
+metadata/_custom_type_script = "uid://b26kcssddfdnr"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cl6n6jurpdpjv"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_l6juf"]
+
+[resource]
+script = ExtResource("1_l6juf")
+name = &"Qhook"
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

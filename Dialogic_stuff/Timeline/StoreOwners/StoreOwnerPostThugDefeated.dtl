@@ -1,0 +1,9 @@
+[style]
+do GameManager.change_selfie_cam("StorePerson")
+StoreOwner: Heard you handled those two by the park.
+StoreOwner: Town feels a little lighter already. Grab something on the house next time I can afford it.
+- Buy something? | [=""]
+	Player: lemme shop!
+	do ServiceManager.open_active_npc_service()
+- Not right now
+	Player: Just checking in.

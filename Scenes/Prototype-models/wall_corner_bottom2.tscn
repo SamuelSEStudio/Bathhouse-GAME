@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/models/prototype_models/wall corner bottom2.glb" id="1_model"]
+[ext_resource type="Script" path="res://addons/csg_toolkit/scripts/custom_shape_instance.gd" id="2_script"]
+
+[node name="wall_corner_bottom2" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.999999, 0, 18.999999)

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c7ks4lubwjoy3" path="res://Assets/textures/grids/Green/texture_04.png" id="4_hay4s"]
 [ext_resource type="PackedScene" uid="uid://c3mr3orx2w8q6" path="res://Scenes/Player/player.tscn" id="7_1a1k7"]
 [ext_resource type="PackedScene" uid="uid://c77y1ke4fhlki" path="res://Scenes/Cameras/fight_cam_2d.tscn" id="7_hay4s"]
+[ext_resource type="PackedScene" uid="uid://dn5l7qgsq7b2a" path="res://Scenes/Cameras/combat_orbit_camera_3d.tscn" id="8_orbit"]
 [ext_resource type="Script" uid="uid://dyfk1hbj4ru7q" path="res://Scenes/Levels/practice_timer.gd" id="10_wybu2"]
 [ext_resource type="PackedScene" uid="uid://cg2pldpkmepri" path="res://Scenes/Enemys/thug_mid.tscn" id="10_x1toi"]
 [ext_resource type="PackedScene" uid="uid://8rio60mfip36" path="res://Scenes/Menus_UI/training_prompt_ui.tscn" id="11_2jqxp"]
@@ -20,7 +21,9 @@
 [ext_resource type="Resource" uid="uid://cojn7natutpv2" path="res://Resources/EncounterProfiles/TrainingDuel.tres" id="16_wb6uo"]
 [ext_resource type="Script" uid="uid://f2wa5lqxhahx" path="res://Scripts/Game-Wide/Encounter/SoftLockCoordinator.gd" id="18_wb6uo"]
 [ext_resource type="Script" uid="uid://cefuxykoj4kxc" path="res://Scripts/Game-Wide/Encounter/EncounterCameraCoordinator.gd" id="19_xobb8"]
-[ext_resource type="Script" uid="uid://dceo3vhoxk216" path="res://Scripts/Game-Wide/Encounter/EnemyEngagementCoordinator.gd" id="21_xobb8"]
+[ext_resource type="Script" uid="uid://c8j3spiubeet2" path="res://Scripts/Game-Wide/Encounter/EncounterBase.gd" id="23_vwdw2"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Debug/debug_menu_ui.tscn" id="combat_debug_menu"]
+[ext_resource type="Script" uid="uid://f0cimtw5h46y" path="res://Scripts/Game-Wide/Tools/debug_teleport_marker.gd" id="debug_teleport_marker_script"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yvsmj"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -59,6 +62,7 @@ script = ExtResource("1_f1my7")
 metadata/_edit_use_anchors_ = true
 
 [node name="Control2" parent="CanvasLayer" unique_id=247739447 instance=ExtResource("2_wybu2")]
+visible = false
 anchors_preset = -1
 offset_top = 93.0
 combatant_path = NodePath("../../ThugMid/Combatant")
@@ -66,19 +70,25 @@ combatant_path = NodePath("../../ThugMid/Combatant")
 [node name="Control" parent="CanvasLayer" unique_id=1166510447 instance=ExtResource("2_wybu2")]
 combatant_path = NodePath("../../Player/Combatant")
 
-[node name="Fight_Cam-2D" parent="." unique_id=314444299 node_paths=PackedStringArray("player_ref", "opponent_ref", "player_anchor") instance=ExtResource("7_hay4s")]
+[node name="DebugMenuUI" parent="CanvasLayer" unique_id=1201019313 instance=ExtResource("combat_debug_menu")]
+
+[node name="Fight_Cam-2D" parent="." unique_id=314444299 node_paths=PackedStringArray("player_ref", "player_anchor") instance=ExtResource("7_hay4s")]
 transform = Transform3D(-0.00169338, 0, 0.999999, 0, 1, 0, -0.999999, 0, -0.00169338, 2.62639, 1.26331, -0.568857)
 h_offset = 0.3
 player_ref = NodePath("../Player")
-opponent_ref = NodePath("../ThugMid")
-player_anchor = NodePath("../Player/Visuals/bluebot-root/main/Skeleton3D/BA_Torso_mixamorig_Spine2")
+player_anchor = NodePath("../Player/Visuals/bluebot-root/main/Skeleton3D/BA_Head_mixamorig_Head")
 anchor_y_influence = 0.71
 padding = 1.06
-min_distance = 2.335
-max_distance = 60.0
+min_distance = 2.0
+max_distance = 16.02
 vertical_offset = 0.5
 horizontal_offset = -0.515
 keep_player_on_left = true
+
+[node name="CombatOrbitCamera3D" parent="." unique_id=1835710537 node_paths=PackedStringArray("player_ref", "primary_target") instance=ExtResource("8_orbit")]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, -1.2, 3, 7)
+player_ref = NodePath("../Player")
+primary_target = NodePath("../ThugMid")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=612393441]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
@@ -122,8 +132,11 @@ material_override = SubResource("StandardMaterial3D_ibogx")
 use_collision = true
 size = Vector3(2, 2, 2)
 
-[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1820274149]
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1820274149 groups=["debug_teleport_marker", "player_spawn"]]
 transform = Transform3D(-0.173236, 0, 0.98488, 0, 1, 0, -0.98488, 0, -0.173236, 5.04208, 1.26331, 0.672947)
+script = ExtResource("debug_teleport_marker_script")
+marker_id = &"practice_spawn"
+marker_display_name = "Practice Spawn"
 
 [node name="Player" parent="." unique_id=1577914003 node_paths=PackedStringArray("combat_target", "player_combat_cam") instance=ExtResource("7_1a1k7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.709392, -0.00013489, 3.50544)
@@ -131,10 +144,6 @@ start_in_practice = true
 use_internal_cam = false
 combat_target = NodePath("../ThugMid")
 player_combat_cam = NodePath("../Fight_Cam-2D")
-
-[node name="dodge" parent="Player/controllers/state_machine" parent_id_path=PackedInt32Array(1577914003, 181884020) index="24" unique_id=1538018172]
-side_in_dodge_anim = &"animations_extra/Running_scared"
-side_out_dodge_anim = &"anims_again/Inside_leg_L"
 
 [node name="PracticeTimer" type="Node" parent="." unique_id=2023191804]
 script = ExtResource("10_wybu2")
@@ -144,7 +153,7 @@ forced_exit_timeline = &"training_keep_going"
 prompt_ui_scene = ExtResource("11_2jqxp")
 
 [node name="ThugMid2" parent="." unique_id=836138803 node_paths=PackedStringArray("combat_target") instance=ExtResource("10_x1toi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6933415, -0.00045457098, -2.1965878)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6933415, -0.00045170996, -2.2148447)
 collision_mask = 19
 combat_target = NodePath("../Player")
 
@@ -158,6 +167,7 @@ profile = ExtResource("13_8t7ty")
 [node name="ThugMid" parent="." unique_id=1499457437 node_paths=PackedStringArray("combat_target") instance=ExtResource("10_x1toi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.421243, -0.000454571, -2.2206)
 collision_mask = 19
+control_mode = 1
 combat_target = NodePath("../Player")
 
 [node name="AI_brain" parent="ThugMid" index="3" unique_id=1349601638 node_paths=PackedStringArray("target")]
@@ -173,6 +183,8 @@ player_combatant = NodePath("../Player/Combatant")
 enemy_combatants = [NodePath("../ThugMid/Combatant"), NodePath("../ThugMid2/Combatant")]
 combat_director = NodePath("EncounterCombatDirector")
 win_condition = 2
+on_win = 6
+flags_set_on_win = Array[StringName]([&"park_thug_defeated"])
 game_over_scene = "uid://b4xhlahiorjsr"
 
 [node name="EncounterCombatDirector" type="Node" parent="PracticeEncounter" unique_id=870319157 node_paths=PackedStringArray("attack_coordinator", "role_coordinator", "soft_lock_coordinator", "encounter_camera_coordinator")]
@@ -193,12 +205,13 @@ script = ExtResource("15_8t7ty")
 [node name="SoftLockCoordinator" type="Node" parent="PracticeEncounter/EncounterCombatDirector" unique_id=299399355]
 script = ExtResource("18_wb6uo")
 
-[node name="EncounterCameraCoordinator" type="Node" parent="PracticeEncounter/EncounterCombatDirector" unique_id=343265690 node_paths=PackedStringArray("fight_camera")]
+[node name="EncounterCameraCoordinator" type="Node" parent="PracticeEncounter/EncounterCombatDirector" unique_id=343265690 node_paths=PackedStringArray("fight_camera", "orbit_camera")]
 script = ExtResource("19_xobb8")
 fight_camera = NodePath("../../../Fight_Cam-2D")
+orbit_camera = NodePath("../../../CombatOrbitCamera3D")
 
 [node name="EnemyEngagementCoordinator" type="Node" parent="PracticeEncounter/EncounterCombatDirector" unique_id=579420260]
-script = ExtResource("21_xobb8")
+script = ExtResource("23_vwdw2")
 
 [editable path="Player"]
 [editable path="ThugMid2"]

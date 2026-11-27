@@ -253,3 +253,102 @@ func reset_dialogue_rule_sequence_index(npc_id: StringName, rule_id: StringName)
 
 func _get_dialogue_rule_memory_key(npc_id: StringName, rule_id: StringName) -> String:
 	return "%s::%s" % [String(npc_id), String(rule_id)]
+
+
+func create_save_data() -> Dictionary:
+	return {
+		"current_time_block": current_time_block,
+		"story_flags": _stringify_dictionary_keys(story_flags),
+		"met_npcs": _stringify_dictionary_keys(met_npcs),
+		"npc_talk_counts": _stringify_dictionary_keys(npc_talk_counts),
+		"npc_dialogue_rule_seen_timelines": _normalise_seen_timelines_for_save(),
+		"npc_dialogue_rule_sequence_indexes": _stringify_dictionary_keys(
+			npc_dialogue_rule_sequence_indexes
+		),
+	}
+
+
+func load_save_data(data: Dictionary) -> void:
+	current_time_block = clampi(
+		int(data.get("current_time_block", int(starting_time_block))),
+		TimeBlock.MORNING,
+		TimeBlock.NIGHT
+	)
+	story_flags = _restore_string_name_dictionary(data.get("story_flags", {}))
+	met_npcs = _restore_string_name_dictionary(data.get("met_npcs", {}))
+	npc_talk_counts = _restore_string_name_dictionary(data.get("npc_talk_counts", {}))
+	npc_dialogue_rule_seen_timelines = _restore_seen_timelines(
+		data.get("npc_dialogue_rule_seen_timelines", {})
+	)
+	npc_dialogue_rule_sequence_indexes = _restore_string_dictionary(
+		data.get("npc_dialogue_rule_sequence_indexes", {})
+	)
+
+	# Consumers rebuild their scene-local state from the restored authoritative data.
+	time_block_changed.emit(current_time_block)
+	for flag_variant: Variant in story_flags:
+		var flag_name: StringName = StringName(String(flag_variant))
+		story_flag_changed.emit(flag_name, bool(story_flags[flag_variant]))
+
+
+func reset_state() -> void:
+	current_time_block = int(starting_time_block)
+	story_flags.clear()
+	met_npcs.clear()
+	npc_talk_counts.clear()
+	npc_dialogue_rule_seen_timelines.clear()
+	npc_dialogue_rule_sequence_indexes.clear()
+	time_block_changed.emit(current_time_block)
+
+
+func _stringify_dictionary_keys(source: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for key: Variant in source:
+		result[String(key)] = source[key]
+	return result
+
+
+func _normalise_seen_timelines_for_save() -> Dictionary:
+	var result: Dictionary = {}
+	for key: Variant in npc_dialogue_rule_seen_timelines:
+		var timeline_names: Array = npc_dialogue_rule_seen_timelines[key] as Array
+		var stored_names: Array[String] = []
+		for timeline_name: Variant in timeline_names:
+			stored_names.append(String(timeline_name))
+		result[String(key)] = stored_names
+	return result
+
+
+func _restore_string_name_dictionary(value: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if value is not Dictionary:
+		return result
+	var source: Dictionary = value as Dictionary
+	for key: Variant in source:
+		result[StringName(String(key))] = source[key]
+	return result
+
+
+func _restore_string_dictionary(value: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if value is not Dictionary:
+		return result
+	var source: Dictionary = value as Dictionary
+	for key: Variant in source:
+		result[String(key)] = source[key]
+	return result
+
+
+func _restore_seen_timelines(value: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if value is not Dictionary:
+		return result
+	var source: Dictionary = value as Dictionary
+	for key: Variant in source:
+		var restored_names: Array[StringName] = []
+		var stored_value: Variant = source[key]
+		if stored_value is Array:
+			for timeline_name: Variant in stored_value as Array:
+				restored_names.append(StringName(String(timeline_name)))
+		result[String(key)] = restored_names
+	return result

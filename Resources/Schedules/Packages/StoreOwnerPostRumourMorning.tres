@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCSchedulePackage" format=3]
+
+[ext_resource type="Script" path="res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd" id="1_package"]
+
+[resource]
+script = ExtResource("1_package")
+package_id = &"store_owner_post_rumour_morning"
+display_name = "Store Owner Post-Rumour Morning"
+priority = 10
+valid_time_blocks_mask = 1
+location_id = &"corner_store_morning"
+activity_id = &"thinking_about_rumours"
+idle_animation = &"Conter_Enter"
+schedule_contexts = Array[StringName]([&"shop_closed", &"morning_setup", &"post_rumour"])
+service_available = false
+required_quest_state = &"quest_ask_around_town:completed"
+metadata/_custom_type_script = "res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd"

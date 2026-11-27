@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NPCDialogueRule" format=3]
+
+[ext_resource type="Script" path="res://Scripts/NPCS/NPCDialogueRule.gd" id="1_rule"]
+
+[resource]
+script = ExtResource("1_rule")
+rule_id = &"store_owner_flyer_notice"
+rule_name = "Store Owner Flyer Notice"
+priority = 90
+timeline_pool = Array[StringName]([&"StoreOwnerFlyerNotice"])
+required_story_flags = Array[StringName]([&"saw_joe_flyer"])
+blocked_story_flags = Array[StringName]([&"joe_flyer_errand_started", &"joe_flyer_errand_done", &"festival_day", &"store_emergency_closed"])
+metadata/_custom_type_script = "res://Scripts/NPCS/NPCDialogueRule.gd"

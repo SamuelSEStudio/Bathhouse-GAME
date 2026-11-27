@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://7b468p1lsvtb"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_32gqk"]
+
+[resource]
+script = ExtResource("1_32gqk")
+name = &"FrontHook"
+damage = 15
+hitstun_frames = 20
+knockback = Vector3(0, 0.1, 0.1)
+knockback_sideways_angle_degrees = 30.0
+can_multi_hit = true
+hit_strength = 1
+reaction_id = &"HURT_HEAVY"
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

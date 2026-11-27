@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://ddem4xuplpkry"]
+
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_1lobq"]
+[ext_resource type="Resource" uid="uid://bpmvy3wc247io" path="res://Resources/Attack_gameplay_data/Kicks/DoubleKick.tres" id="1_xdtal"]
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="2_txh5r"]
+
+[resource]
+script = ExtResource("1_1lobq")
+move = &"DoubleKick"
+data = ExtResource("1_xdtal")
+hitboxes = Array[ExtResource("2_txh5r")]([null, null])
+metadata/_custom_type_script = "uid://12yoflxygl6j"

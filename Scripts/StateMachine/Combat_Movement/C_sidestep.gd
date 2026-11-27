@@ -37,6 +37,9 @@ func _get_lane_dir() -> Vector3:
 	var target: Node3D = opponent_body
 
 	var p: Player = player as Player
+	if p != null and p.is_orbit_target_relative_combat():
+		return p.get_orbit_combat_lane_dir(opponent_body, Vector3.RIGHT)
+
 	if p != null and p.combat_target != null:
 		target = p.combat_target
 
@@ -81,8 +84,29 @@ func exit() -> void:
 
 
 func process_input(event: InputEvent) -> State:
+	var left: bool = Input.is_action_pressed("Left")
+	var right: bool = Input.is_action_pressed("Right")
 	var fwd: bool = Input.is_action_pressed("Forward")
 	var back: bool = Input.is_action_pressed("Backward")
+	var p: Player = player as Player
+
+	if p != null and p.is_orbit_target_relative_combat():
+		if !(left or right):
+			if fwd and !back:
+				return forward_state
+
+			if back and !fwd:
+				return backward_state
+
+			return idle_state
+
+		if depth_sign > 0.0 and right:
+			return other_sidestep_state
+
+		if depth_sign < 0.0 and left:
+			return other_sidestep_state
+
+		return null
 
 	if !(fwd or back):
 		return idle_state

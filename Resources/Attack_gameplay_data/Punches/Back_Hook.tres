@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bo2ivpw0qqy2h"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_c2hcj"]
+
+[resource]
+script = ExtResource("1_c2hcj")
+name = &"BackHook"
+knockback = Vector3(0, 1, -3.5)
+hit_strength = 1
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

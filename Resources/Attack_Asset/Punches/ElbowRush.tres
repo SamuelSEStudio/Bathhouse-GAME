@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://cd4fb4vqs5ofn"]
+
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_68771"]
+[ext_resource type="Resource" uid="uid://b33wp3wsvif7n" path="res://Resources/Attack_gameplay_data/Punches/ElbowRush.tres" id="1_x4r1u"]
+
+[resource]
+script = ExtResource("1_68771")
+move = &"ElbowRush"
+data = ExtResource("1_x4r1u")
+bone_names = ["mixamorig_LeftHand"]
+node_name = &"HitBox_Lefthand"
+target_world_size = Vector3(0.1, 0.9, 0.1)
+metadata/_custom_type_script = "uid://12yoflxygl6j"

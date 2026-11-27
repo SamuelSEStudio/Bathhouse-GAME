@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://dmw3kl2doi6j8"]
+
+[ext_resource type="Resource" uid="uid://chlg8s8apjx6r" path="res://Resources/Attack_gameplay_data/Kicks/AxeKick2.tres" id="1_mjmqb"]
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="2_4t0xt"]
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="3_lcm1n"]
+
+[resource]
+script = ExtResource("3_lcm1n")
+move = &"AxeKick2"
+data = ExtResource("1_mjmqb")
+bone_names = PackedStringArray("mixamorig_RightFoot")
+node_name = &"HitBox_R_foot"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

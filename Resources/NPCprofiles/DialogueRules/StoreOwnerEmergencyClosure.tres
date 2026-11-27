@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NPCDialogueRule" format=3]
+
+[ext_resource type="Script" path="res://Scripts/NPCS/NPCDialogueRule.gd" id="1_rule"]
+
+[resource]
+script = ExtResource("1_rule")
+rule_id = &"store_owner_emergency_closure"
+rule_name = "Store Owner Emergency Closure"
+priority = 100
+timeline_pool = Array[StringName]([&"StoreEmergencyClosed"])
+required_schedule_contexts = Array[StringName]([&"shop_emergency_closed"])
+required_story_flags = Array[StringName]([&"store_emergency_closed"])
+valid_time_blocks_mask = 2
+metadata/_custom_type_script = "res://Scripts/NPCS/NPCDialogueRule.gd"

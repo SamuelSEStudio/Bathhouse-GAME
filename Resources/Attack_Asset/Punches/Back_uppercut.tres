@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://d27ve6qop3ieu"]
+
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_0fyhw"]
+[ext_resource type="Resource" uid="uid://c7ka05wbmlllw" path="res://Resources/Attack_gameplay_data/Punches/Back_Uppercut.tres" id="1_kva87"]
+
+[resource]
+script = ExtResource("1_0fyhw")
+move = &"BackUppercut"
+data = ExtResource("1_kva87")
+bone_names = ["mixamorig_RightHand"]
+node_name = &"HitBox_R_hand"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

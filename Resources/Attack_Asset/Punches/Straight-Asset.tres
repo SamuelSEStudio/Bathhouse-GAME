@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://b54or43xo4470"]
+
+[ext_resource type="Resource" uid="uid://do43a42malsm5" path="res://Resources/Attack_gameplay_data/Punches/Straight.tres" id="1_e08sa"]
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="2_6wx0k"]
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="3_l74q4"]
+
+[resource]
+script = ExtResource("3_l74q4")
+move = &"Straight"
+data = ExtResource("1_e08sa")
+bone_names = PackedStringArray("mixamorig_RightHand")
+node_name = &"HitBox_R_hand"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

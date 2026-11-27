@@ -1,13 +1,27 @@
-[gd_resource type="Resource" script_class="HitProfile" load_steps=7 format=3 uid="uid://ddxsosb1jde2b"]
+[gd_resource type="Resource" script_class="HitProfile" format=3 uid="uid://ddxsosb1jde2b"]
 
 [ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_vppl6"]
-[ext_resource type="Resource" uid="uid://44rg57k6jynq" path="res://Resources/Attack_info/Jab-Asset.tres" id="2_2asbh"]
 [ext_resource type="Script" uid="uid://b0ryejqiu0w5" path="res://Scripts/Game-Wide/Combat/HitProfile.gd" id="2_11wvf"]
-[ext_resource type="Resource" uid="uid://b54or43xo4470" path="res://Resources/Attack_info/Straight-Asset.tres" id="3_fgufd"]
-[ext_resource type="Resource" uid="uid://m15i7mtu12a8" path="res://Resources/Attack_info/Kick-Asset.tres" id="4_hjcx3"]
-[ext_resource type="Resource" uid="uid://bp0jk5d5st6kf" path="res://Resources/Attack_info/BackKick-Asset.tres" id="5_fgufd"]
+[ext_resource type="Resource" uid="uid://44rg57k6jynq" path="res://Resources/Attack_Asset/Punches/Jab-Asset.tres" id="2_kw01a"]
+[ext_resource type="Resource" uid="uid://bliwqrodkcwer" path="res://Resources/Attack_Asset/Punches/DoublePunch_Asset.tres" id="3_ly353"]
+[ext_resource type="Resource" uid="uid://b54or43xo4470" path="res://Resources/Attack_Asset/Punches/Straight-Asset.tres" id="4_hyhnl"]
+[ext_resource type="Resource" uid="uid://bglc363y4ywjk" path="res://Resources/Attack_Asset/Punches/Front_Hook_l.tres" id="5_q257g"]
+[ext_resource type="Resource" uid="uid://cd4fb4vqs5ofn" path="res://Resources/Attack_Asset/Punches/ElbowRush.tres" id="6_ad25l"]
+[ext_resource type="Resource" uid="uid://cckahq225o658" path="res://Resources/Attack_Asset/Punches/Shovel_hook-Asset.tres" id="7_ntifd"]
+[ext_resource type="Resource" uid="uid://kkj5tlg4yyw6" path="res://Resources/Attack_Asset/Punches/PushPunch.tres" id="8_w8wat"]
+[ext_resource type="Resource" uid="uid://d27ve6qop3ieu" path="res://Resources/Attack_Asset/Punches/Back_uppercut.tres" id="9_nfg42"]
+[ext_resource type="Resource" uid="uid://dg7k7w102eblt" path="res://Resources/Attack_Asset/Punches/Back_hook_Asset.tres" id="10_m1ob0"]
+[ext_resource type="Resource" uid="uid://c6lssyblo31ce" path="res://Resources/Attack_Asset/Punches/Back_hook2_Asset.tres" id="11_umkd0"]
+[ext_resource type="Resource" uid="uid://ve7qymlmx20m" path="res://Resources/Attack_Asset/Punches/Qhook.tres" id="12_8si7h"]
+[ext_resource type="Resource" uid="uid://m15i7mtu12a8" path="res://Resources/Attack_Asset/Kicks/Kick-Asset.tres" id="13_h7asi"]
+[ext_resource type="Resource" uid="uid://brqtxcgr6k4uc" path="res://Resources/Attack_Asset/Kicks/FrontKick-Asset.tres" id="14_bbnlq"]
+[ext_resource type="Resource" uid="uid://bp0jk5d5st6kf" path="res://Resources/Attack_Asset/Kicks/BackKick-Asset.tres" id="15_6iqf1"]
+[ext_resource type="Resource" uid="uid://c6s1vktptbt6u" path="res://Resources/Attack_Asset/Kicks/Lowsweep-Asset.tres" id="16_whu0u"]
+[ext_resource type="Resource" uid="uid://c5bob4w1xgoku" path="res://Resources/Attack_Asset/Kicks/Front_snap_kick-Asset.tres" id="17_w4y3n"]
+[ext_resource type="Resource" uid="uid://ystsenyygkrr" path="res://Resources/Attack_Asset/Kicks/Axe_Kick-Asset.tres" id="18_0lso8"]
+[ext_resource type="Resource" uid="uid://dmw3kl2doi6j8" path="res://Resources/Attack_Asset/Kicks/Axe_Kick2-Asset.tres" id="19_ly353"]
 
 [resource]
 script = ExtResource("2_11wvf")
-attacks = Array[ExtResource("1_vppl6")]([ExtResource("2_2asbh"), ExtResource("3_fgufd"), ExtResource("4_hjcx3"), ExtResource("5_fgufd")])
+attacks = Array[ExtResource("1_vppl6")]([ExtResource("2_kw01a"), ExtResource("3_ly353"), ExtResource("4_hyhnl"), ExtResource("5_q257g"), ExtResource("6_ad25l"), ExtResource("7_ntifd"), ExtResource("8_w8wat"), ExtResource("9_nfg42"), ExtResource("10_m1ob0"), ExtResource("11_umkd0"), ExtResource("12_8si7h"), ExtResource("13_h7asi"), ExtResource("14_bbnlq"), ExtResource("15_6iqf1"), ExtResource("16_whu0u"), ExtResource("17_w4y3n"), ExtResource("18_0lso8"), ExtResource("19_ly353")])
 metadata/_custom_type_script = "uid://b0ryejqiu0w5"

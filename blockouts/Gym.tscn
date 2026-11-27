@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://6ojx65h4jesv"]
+
+[ext_resource type="PackedScene" uid="uid://dujquf4mudcqa" path="res://Scenes/Prototype-models/door_1.tscn" id="1_5j34s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5j34s"]
+size = Vector3(0.4716797, 12.868103, 15.87915)
+
+[node name="Node3D" type="Node3D" unique_id=383466967]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1260678686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8400636, -3.98517)
+
+[node name="door1" parent="." unique_id=2013657259 instance=ExtResource("1_5j34s")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 4.1852508, 0, -0.8890109)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1203164505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0797853, 3.788508, -4.7743607)
+size = Vector3(0.15625, 7.600868, 4.7958984)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=605732957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0797853, 5.309336, -0.87611413)
+size = Vector3(0.15625, 4.5979385, 4.7958984)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1027233250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0797853, 3.7146745, 3.2165341)
+size = Vector3(0.15625, 7.4532013, 5.2333984)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1928670577]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.788, 3.712697, -7.103)
+size = Vector3(0.15625, 7.7476597, 15.619995)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1654929288]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -3.7880003, 7.61971, -0.7073369)
+size = Vector3(0.15625, 12.8948555, 15.619995)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=2076719080]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -3.7880003, -0.11339879, -0.7073369)
+size = Vector3(0.15625, 12.8948555, 15.619995)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D8" unique_id=143546452]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D8/StaticBody3D" unique_id=1368300324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26416016, 0.03915453, 0.06213379)
+shape = SubResource("BoxShape3D_5j34s")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1341197243]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.788, 3.7310104, 5.7)
+size = Vector3(0.15625, 7.71669, 15.619995)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1171550255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.705, 3.5973377, -0.665)
+size = Vector3(0.15625, 7.55698, 13.07663)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327699390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.692589, 0.9455774, 0)

@@ -26,3 +26,15 @@ Thumbs.db
 *.blend2
 *.blend@(*)
 __pycache__/
+
+# Local duplicate repository and downloaded plugin installation sources
+/BathhouseCopy/
+/addon_downloads/
+
+# Local credentials and assistant workspace state
+.env
+.env.*
+!.env.example
+/.codex/
+/.agents/
+/.aws/

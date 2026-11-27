@@ -4,12 +4,12 @@ class_name BlockHitState
 @export var idle_state: State
 @export var guard_state: State
 @export var total_time: float = 0.12
-@export var freeze_motion_xz: bool = true
 # Anim(s) you can wire in the inspector
 @export var default_block_anim: StringName = &"block_hit"
 @export var heavy_block_anim: StringName = &"block_hit_heavy"
 # How quickly knockback velocity eases to zero
 @export var knockback_damping: float = 10.0
+@export var use_knockback: bool = true
 # How much of hitstun to use when blocking (0.5 = half as long as on hit)
 @export var block_stun_scale: float = 0.5
 @export var min_block_stun_sec: float = 0.06   # minimum blockstun
@@ -17,6 +17,8 @@ class_name BlockHitState
 var _t: float = 0.0
 var _stun_time: float = 0.0
 var _knockback_velocity: Vector3 = Vector3.ZERO
+var _knockback_attack: AttackData
+var _knockback_attacker: Node3D
 
 
 func _play_block_animation(hit_strength: int) -> void:
@@ -46,6 +48,9 @@ func enter(payload: Variant = null) -> void:
 		if dict.has("attacker"):
 			attacker_node = dict["attacker"] as Node3D
 
+	_knockback_attack = attack
+	_knockback_attacker = attacker_node
+
 	if attack != null:
 		# --- BLOCKSTUN ---
 		var fps: int = Engine.get_physics_ticks_per_second()
@@ -59,33 +64,30 @@ func enter(payload: Variant = null) -> void:
 		# --- ANIMATION ---
 		_play_block_animation(attack.hit_strength)
 
-		# --- KNOCKBACK ---
-		# Start from attack.knockback in attacker's local space, scaled for block
-		var kb_local: Vector3 = attack.knockback * attack.block_knockback_scale
-		var world_kb: Vector3 = kb_local
+		if use_knockback and attack.apply_block_knockback:
+			var world_kb: Vector3 = attack.resolve_knockback(attacker_node, player) * attack.block_knockback_scale
 
-		if attacker_node != null:
-			world_kb = attacker_node.global_transform.basis * kb_local
-
-		var stun: float = max(_stun_time, 0.001)
-		_knockback_velocity = world_kb / stun
+			var stun: float = max(_stun_time, 0.001)
+			_knockback_velocity = world_kb / stun
 	else:
 		# Fallback if no payload: fixed short block flinch
 		_stun_time = total_time
 		_play_block_animation(0)
 		_knockback_velocity = Vector3.ZERO
 
+	if payload is HitContext and player.animation_player.current_animation == animation_name:
+		player.animation_player.stop(true)
 	super(payload)
 
 
 func process_physics(delta: float) -> State:
-# Apply knockback while in block impact
-	if freeze_motion_xz:
-		player.velocity.x = _knockback_velocity.x
-		player.velocity.z = _knockback_velocity.z
-	else:
-		player.velocity.x += _knockback_velocity.x
-		player.velocity.z += _knockback_velocity.z
+	# Reaction motion replaces locomotion; never accumulate the impulse each tick.
+	if _knockback_attack != null:
+		_knockback_velocity = _knockback_attack.constrain_pull_velocity(
+			_knockback_velocity, _knockback_attacker if is_instance_valid(_knockback_attacker) else null, player, delta
+		)
+	player.velocity.x = _knockback_velocity.x
+	player.velocity.z = _knockback_velocity.z
 
 	# Ease knockback velocity toward zero
 	_knockback_velocity = _knockback_velocity.move_toward(

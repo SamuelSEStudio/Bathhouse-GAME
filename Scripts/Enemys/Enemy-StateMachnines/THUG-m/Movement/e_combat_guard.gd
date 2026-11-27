@@ -27,7 +27,7 @@ func enter(payload: Variant = null) -> void:
 	if _combatant == null:
 		_combatant = player.get_node_or_null("Combatant") as Combatant
 	if _combatant != null:
-		_combatant.is_blocking = true
+		_combatant.set_blocking(true)
 
 
 func exit() -> void:
@@ -36,7 +36,7 @@ func exit() -> void:
 	_release_timer = 0.0
 
 	if _combatant != null:
-		_combatant.is_blocking = false
+		_combatant.set_blocking(false)
 
 
 func process_input(event: InputEvent) -> State:

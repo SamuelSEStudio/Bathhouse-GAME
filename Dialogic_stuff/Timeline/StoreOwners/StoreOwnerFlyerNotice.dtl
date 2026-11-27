@@ -1,0 +1,10 @@
+[style]
+do GameManager.change_selfie_cam("StorePerson")
+StoreOwner: Saw the notice, did you?
+StoreOwner: I put it up because people keep walking past the basics. A cold milk fixes more days than you would think.
+- I can help with that
+	Player: I saw your flyer. I can pick one up.
+	do DialogueActions.start_quest("quest_joe_flyer_errand")
+	StoreOwner: Easy job. Grab a cold milk when you are ready.
+- Maybe later
+	Player: I will think about it.

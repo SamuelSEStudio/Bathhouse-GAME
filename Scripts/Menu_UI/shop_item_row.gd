@@ -37,7 +37,13 @@ func _apply_entry_to_ui() -> void:
 		return
 
 	name_label.text = stock_entry.get_display_name()
-	price_label.text = "%s" % stock_entry.get_price()
+	if stock_entry.has_limited_stock():
+		price_label.text = "%s | Stock: %s" % [
+			str(stock_entry.get_price()),
+			str(stock_entry.stock_amount),
+		]
+	else:
+		price_label.text = "%s" % stock_entry.get_price()
 
 	if stock_entry.item != null and stock_entry.item.icon != null:
 		icon_texture_rect.texture = stock_entry.item.icon

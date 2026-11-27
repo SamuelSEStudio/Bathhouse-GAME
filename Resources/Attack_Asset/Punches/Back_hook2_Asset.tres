@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://c6lssyblo31ce"]
+
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_ahkks"]
+[ext_resource type="Resource" uid="uid://bflc4pvdqvifs" path="res://Resources/Attack_gameplay_data/Punches/Back_hook2.tres" id="2_followup_data"]
+
+[resource]
+script = ExtResource("1_ahkks")
+move = &"lowcut_l"
+data = ExtResource("2_followup_data")
+bone_names = ["mixamorig_LeftHand"]
+node_name = &"HitBox_Lefthand"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

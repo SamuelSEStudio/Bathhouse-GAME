@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackPlaybackSettings" format=3 uid="uid://bv32gsrnmjgsv"]
+
+[ext_resource type="Script" uid="uid://bdqeao8vo1arx" path="res://Scripts/Game-Wide/Combat/AttackPlaybackSettings.gd" id="1_playback"]
+
+[resource]
+script = ExtResource("1_playback")
+start_time = 0.2
+end_time = 1.5
+blend_time = -0.73
+duration_override = -1.0

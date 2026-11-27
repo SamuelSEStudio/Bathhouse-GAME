@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackHitDefinition" format=3 uid="uid://daicer6m0k10l"]
+
+[ext_resource type="Script" uid="uid://2xpwuybyjs7v" path="res://Scripts/Game-Wide/Combat/AttackHitDefinition.gd" id="1_klsrt"]
+
+[resource]
+script = ExtResource("1_klsrt")
+hit_id = &"ST2"
+metadata/_custom_type_script = "uid://2xpwuybyjs7v"

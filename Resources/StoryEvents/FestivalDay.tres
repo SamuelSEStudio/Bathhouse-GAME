@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StoryEventDefinition" format=3]
+
+[ext_resource type="Script" path="res://Scripts/StoryEvents/StoryEventDefinition.gd" id="1_definition"]
+[ext_resource type="PackedScene" path="res://Scenes/StoryEvents/FestivalDaySetup.tscn" id="2_overlay"]
+
+[resource]
+script = ExtResource("1_definition")
+event_id = &"festival_day"
+display_name = "Festival Day"
+description = "Adds the festival setup and switches participating NPCs to festival schedules."
+flags_to_set_on_start = Array[StringName]([&"festival_day"])
+flags_to_clear_on_end = Array[StringName]([&"festival_day"])
+event_overlay_scene = ExtResource("2_overlay")
+remove_overlay_on_end = true
+metadata/_custom_type_script = "res://Scripts/StoryEvents/StoryEventDefinition.gd"

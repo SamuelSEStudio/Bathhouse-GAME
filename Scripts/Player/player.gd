@@ -21,6 +21,8 @@ var default_cam: Camera3D = $Camera_mount/Default_cam
 var ray_cast_3d: RayCast3D = $Visuals/RayCast3D
 @onready 
 var inspector_cam: Camera3D = $Visuals/Head/Inspector_cam
+@onready
+var inspection_mount: Node3D = $Visuals/Head/Inspector_cam/InspectionMount
 @onready 
 var head: Node3D = $Visuals/Head
 @onready 
@@ -37,6 +39,7 @@ var dir_cast: ShapeCast3D = $"Player-combat/Dir_cast"
 @export var start_in_practice: bool = false
 @export var use_internal_cam: bool = true
 @export var combat_target: Node3D
+@export var combat_movement_style: int = EncounterCombatProfile.CombatMovementStyle.SIDE_VIEW_LEGACY
 
 #--Floats etc---
 #sensitivity of the mouse movement captured
@@ -55,10 +58,10 @@ var dir_cast: ShapeCast3D = $"Player-combat/Dir_cast"
 ##############################################
 ##### Variables#################
 #--Bools--#
-var in_talk = false
-var first_person = false
-var can_move = true
-var in_fight = false
+var in_talk: bool = false
+var first_person: bool = false
+var can_move: bool = true
+var in_fight: bool = false
 var target_enemy: Node3D = null
 var is_attacking_enemy: bool = false
 var _combo_was_processing: bool = true
@@ -71,6 +74,8 @@ var detection_radius: float = 10.0
 var input_threshold: float = 0.1
 var attack_move_speed: float = 8.0
 var attack_timer
+var _has_orbit_combat_lane: bool = false
+var _last_orbit_combat_lane: Vector3 = Vector3.RIGHT
 ##############################
 
 ########const###########
@@ -111,6 +116,13 @@ func _ready():
 func _unhandled_input(event: InputEvent) -> void:
 	if is_input_locked() or in_talk or !can_move:
 		return
+	var throws := get_node_or_null("ThrowController") as ThrowController
+	if throws != null and throws.handle_input(event):
+		return
+	var dash_state := player_combat.movement_state_for_event(event, state_machine.current_state)
+	if dash_state != null:
+		state_machine.change_state(dash_state)
+		return
 	state_machine.process_input(event)
 
 
@@ -126,7 +138,8 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if in_talk or is_input_locked():
 		return
-	_process_joystick_look()
+	if !start_in_practice and !in_fight:
+		_process_joystick_look()
 	if !can_move:
 		return
 	state_machine.process_frame(delta)
@@ -165,7 +178,7 @@ func is_guarding() -> bool:
 func set_combat_blocking(enabled: bool) -> void:
 	var combatant: Combatant = get_node_or_null("Combatant") as Combatant
 	if combatant != null:
-		combatant.is_blocking = enabled
+		combatant.set_blocking(enabled)
 
 
 func clear_guard_modifier() -> void:
@@ -179,6 +192,60 @@ func get_guard_modified_speed(normal_speed: float) -> float:
 
 	set_combat_blocking(false)
 	return normal_speed
+################################################################
+###################COMBAT MOVEMENT STYLE########################
+func set_combat_movement_style(style: int) -> void:
+	combat_movement_style = style
+
+	if is_instance_valid(player_combat):
+		player_combat.set_combat_movement_style(style)
+
+
+func is_orbit_target_relative_combat() -> bool:
+	return combat_movement_style == EncounterCombatProfile.CombatMovementStyle.ORBIT_TARGET_RELATIVE
+
+
+func reset_orbit_combat_lane() -> void:
+	_has_orbit_combat_lane = false
+	_last_orbit_combat_lane = _get_player_facing_lane()
+
+
+func get_orbit_combat_lane_dir(fallback_target: Node3D = null, fallback_axis: Vector3 = Vector3.RIGHT) -> Vector3:
+	var target: Node3D = null
+
+	if is_instance_valid(combat_target):
+		target = combat_target
+	elif is_instance_valid(fallback_target):
+		target = fallback_target
+
+	if target != null:
+		var lane: Vector3 = target.global_position - global_position
+		lane.y = 0.0
+
+		if lane.length() > 0.001:
+			_last_orbit_combat_lane = lane.normalized()
+			_has_orbit_combat_lane = true
+			return _last_orbit_combat_lane
+
+	if _has_orbit_combat_lane:
+		return _last_orbit_combat_lane
+
+	var facing_lane: Vector3 = _get_player_facing_lane()
+	if facing_lane.length() > 0.001:
+		return facing_lane.normalized()
+
+	var flat_fallback: Vector3 = Vector3(fallback_axis.x, 0.0, fallback_axis.z)
+	if flat_fallback.length() > 0.001:
+		return flat_fallback.normalized()
+
+	return Vector3.RIGHT
+
+
+func _get_player_facing_lane() -> Vector3:
+	var basis_source: Node3D = visuals if is_instance_valid(visuals) else self
+	var facing: Vector3 = basis_source.global_transform.basis.x
+	facing.y = 0.0
+	return facing
 ################################################################
 ###################Camera conrtrol - 
 func set_camera_rotation(yaw_delta: float, pitch_delta: float) ->void:
@@ -205,35 +272,69 @@ func update_facing_to_combat_target() -> void:
 	var look_target: Vector3 = Vector3(t_pos.x, my_pos.y, t_pos.z)# Flatten so we only rotate around Y
 	visuals.look_at(look_target, Vector3.UP)
 ## how all inputs are processed 
-func _input(event):
+func _input(event: InputEvent) -> void:
 #controls the camera via the mouse input rotate_y controls side to side
 #camera mount controls updown movement-unclamped(can 360 spin)
-	if !start_in_practice:
+	if !start_in_practice and !is_input_locked():
 		if event.is_action_pressed("inspect") && !in_talk:
-			can_move = false
-			first_person = true
-			inspector_cam.set_current(true)
+			enter_inspect_mode()
 		elif event.is_action_released("inspect") && !in_talk:
-			can_move = true
-			first_person = false
-			set_default_cam()
-			
-		if InputEventKey or InputEventJoypadButton:
-			if Input.is_action_just_pressed("interact") && !in_talk:
-				if ray_cast_3d.is_colliding():
-					var collider = ray_cast_3d.get_collider()
-					if collider.get_parent().has_method("interact"):
-						collider.get_parent().interact()
-			else:
-				pass
+			exit_inspect_mode()
+
+		if event.is_action_pressed("interact") && !in_talk:
+			_try_interact()
 		
-	if !start_in_practice:
+	if !start_in_practice and !is_input_locked():
 		if event is InputEventMouseMotion:
 			set_camera_rotation(event.relative.x, event.relative.y)
 
 	if !can_move:
 		return
-		
+
+
+func enter_inspect_mode() -> void:
+	can_move = false
+	first_person = true
+	inspector_cam.set_current(true)
+
+
+func exit_inspect_mode() -> void:
+	can_move = true
+	first_person = false
+	set_default_cam()
+
+
+func _try_interact() -> void:
+	if ray_cast_3d.is_colliding() == false:
+		return
+
+	var collider: Object = ray_cast_3d.get_collider()
+	var collider_node: Node = collider as Node
+
+	if collider_node == null:
+		return
+
+	if _try_interact_with_target(collider_node):
+		return
+
+	_try_interact_with_target(collider_node.get_parent())
+
+
+func _try_interact_with_target(target: Node) -> bool:
+	if target == null:
+		return false
+
+	if target is InteractableObject:
+		var interactable: InteractableObject = target as InteractableObject
+		interactable.interact(self)
+		return true
+
+	if target.has_method("interact"):
+		target.call("interact")
+		return true
+
+	return false
+
 
 func _process_joystick_look() -> void:
 	var look_x := Input.get_action_strength("look_right") - Input.get_action_strength("look_left")

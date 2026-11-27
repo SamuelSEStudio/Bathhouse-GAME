@@ -1,0 +1,512 @@
+{
+  "description": "Iteration 3: user IMG_2775 annotations. Heights are metres, XZ unchanged except railway curve. Endpoint order matches source local -Z to +Z.",
+  "road_end_heights": {
+    "124": [
+      2,
+      0
+    ],
+    "2": [
+      6,
+      2
+    ],
+    "115": [
+      2,
+      6
+    ],
+    "116": [
+      2,
+      2
+    ],
+    "4": [
+      4,
+      8
+    ],
+    "": [
+      2,
+      2
+    ],
+    "76": [
+      2,
+      0
+    ],
+    "114": [
+      2,
+      0
+    ],
+    "141": [
+      0,
+      0
+    ],
+    "140": [
+      0,
+      0
+    ],
+    "125": [
+      0,
+      0
+    ],
+    "127": [
+      0,
+      0
+    ],
+    "5": [
+      0,
+      0
+    ],
+    "8": [
+      16,
+      8
+    ],
+    "102": [
+      8,
+      8
+    ],
+    "113": [
+      6,
+      8
+    ],
+    "78": [
+      22,
+      16
+    ],
+    "79": [
+      28,
+      22
+    ],
+    "80": [
+      30,
+      28
+    ],
+    "81": [
+      26,
+      26
+    ],
+    "82": [
+      26,
+      26
+    ],
+    "83": [
+      24,
+      26
+    ],
+    "84": [
+      28,
+      24
+    ],
+    "85": [
+      30,
+      28
+    ],
+    "86": [
+      30,
+      30
+    ],
+    "3": [
+      6,
+      4
+    ],
+    "38": [
+      14,
+      8
+    ],
+    "58": [
+      18,
+      14
+    ],
+    "68": [
+      22,
+      26
+    ],
+    "59": [
+      22,
+      18
+    ],
+    "39": [
+      8,
+      6
+    ],
+    "28": [
+      6,
+      4
+    ]
+  },
+  "path_end_heights": {
+    "62": [
+      10,
+      0
+    ],
+    "54": [
+      22,
+      16
+    ],
+    "74": [
+      22,
+      22
+    ],
+    "75": [
+      24,
+      22
+    ],
+    "77": [
+      26,
+      24
+    ],
+    "76": [
+      34,
+      29
+    ],
+    "78": [
+      29,
+      26
+    ],
+    "60": [
+      16,
+      22
+    ],
+    "55": [
+      22,
+      20
+    ],
+    "66": [
+      22,
+      22
+    ],
+    "56": [
+      12,
+      12
+    ],
+    "37": [
+      12,
+      12
+    ],
+    "89": [
+      24,
+      34
+    ],
+    "91": [
+      22,
+      25
+    ],
+    "90": [
+      34,
+      34
+    ],
+    "7": [
+      10,
+      12
+    ],
+    "12": [
+      10,
+      10
+    ],
+    "13": [
+      22,
+      10
+    ],
+    "9": [
+      20,
+      18
+    ],
+    "10": [
+      18,
+      22
+    ],
+    "11": [
+      18,
+      22
+    ],
+    "8": [
+      18,
+      12
+    ],
+    "14": [
+      22,
+      22
+    ],
+    "15": [
+      26,
+      22
+    ],
+    "6": [
+      12,
+      16
+    ],
+    "26": [
+      8,
+      6
+    ],
+    "25": [
+      8,
+      10
+    ],
+    "24": [
+      10,
+      10
+    ],
+    "123": [
+      8,
+      8
+    ],
+    "126": [
+      0,
+      0
+    ],
+    "33": [
+      2,
+      2
+    ],
+    "32": [
+      6,
+      2
+    ],
+    "31": [
+      8,
+      6
+    ],
+    "23": [
+      16,
+      10
+    ],
+    "61": [
+      12,
+      14
+    ],
+    "63": [
+      12,
+      12
+    ],
+    "27": [
+      12,
+      12
+    ]
+  },
+  "stair_paths": [
+    89,
+    76,
+    78,
+    91,
+    13,
+    9,
+    10,
+    11,
+    55,
+    54,
+    61,
+    23,
+    26,
+    25,
+    31,
+    32
+  ],
+  "terraces": [
+    {
+      "name": "Temple",
+      "height": 34,
+      "buildings": [
+        "CSGBox3D23"
+      ]
+    },
+    {
+      "name": "TempleApproach",
+      "height": 30,
+      "buildings": [
+        "CSGBox3D102",
+        "CSGBox3D89",
+        "CSGBox3D88",
+        "CSGBox3D87"
+      ]
+    },
+    {
+      "name": "WestUpper",
+      "height": 28,
+      "buildings": [
+        "CSGBox3D113",
+        "CSGBox3D104"
+      ]
+    },
+    {
+      "name": "NorthRoadHomes",
+      "height": 30,
+      "buildings": [
+        "CSGBox3D114",
+        "CSGBox3D115"
+      ]
+    },
+    {
+      "name": "WestVillage",
+      "height": 24,
+      "buildings": [
+        "CSGBox3D124",
+        "CSGBox3D123",
+        "CSGBox3D116",
+        "CSGBox3D92"
+      ]
+    },
+    {
+      "name": "CentralUpper",
+      "height": 26,
+      "buildings": [
+        "CSGBox3D91"
+      ]
+    },
+    {
+      "name": "UpperEast",
+      "height": 22,
+      "buildings": [
+        "CSGBox3D71",
+        "CSGBox3D93",
+        "CSGBox3D67",
+        "CSGBox3D63"
+      ]
+    },
+    {
+      "name": "RailRoadUpper",
+      "height": 16,
+      "buildings": [
+        "CSGBox3D64"
+      ]
+    },
+    {
+      "name": "MiddleEast",
+      "height": 16,
+      "buildings": [
+        "CSGBox3D57",
+        "CSGBox3D53",
+        "CSGBox3D52",
+        "CSGBox3D51",
+        "CSGBox3D50"
+      ]
+    },
+    {
+      "name": "WestApartments",
+      "height": 10,
+      "buildings": [
+        "CSGBox3D125"
+      ]
+    },
+    {
+      "name": "MiddleWest",
+      "height": 10,
+      "buildings": [
+        "CSGBox3D34",
+        "CSGBox3D46"
+      ]
+    },
+    {
+      "name": "ShopTerrace",
+      "height": 12,
+      "buildings": [
+        "CSGBox3D14",
+        "CSGBox3D11"
+      ]
+    },
+    {
+      "name": "LowerCourts",
+      "height": 8,
+      "buildings": [
+        "CSGBox3D30",
+        "CSGBox3D29"
+      ]
+    },
+    {
+      "name": "LowerWest",
+      "height": 4,
+      "buildings": [
+        "CSGBox3D43",
+        "CSGBox3D44",
+        "CSGBox3D45"
+      ]
+    },
+    {
+      "name": "StationApproach",
+      "height": 4,
+      "buildings": [
+        "CSGBox3D20",
+        "CSGBox3D19",
+        "CSGBox3D18",
+        "CSGBox3D40",
+        "CSGBox3D41",
+        "CSGBox3D42"
+      ]
+    },
+    {
+      "name": "EastBridge",
+      "height": 8,
+      "buildings": [
+        "CSGBox3D103",
+        "CSGBox3D105",
+        "CSGBox3D107",
+        "CSGBox3D108",
+        "CSGBox3D109",
+        "CSGBox3D110",
+        "CSGBox3D111",
+        "CSGBox3D112"
+      ]
+    },
+    {
+      "name": "EastSlope",
+      "height": 2,
+      "buildings": [
+        "CSGBox3D106",
+        "CSGBox3D121",
+        "CSGBox3D122",
+        "CSGBox3D101",
+        "CSGBox3D100",
+        "CSGBox3D99"
+      ]
+    },
+    {
+      "name": "RailSideRow",
+      "height": 14,
+      "buildings": [
+        "CSGBox3D10",
+        "CSGBox3D13",
+        "CSGBox3D12",
+        "CSGBox3D9"
+      ]
+    },
+    {
+      "name": "LowerShopBlock",
+      "height": 10,
+      "buildings": [
+        "CSGBox3D17",
+        "CSGBox3D15",
+        "CSGBox3D21",
+        "CSGBox3D22",
+        "CSGBox3D16"
+      ]
+    },
+    {
+      "name": "UpperCentralBlock",
+      "height": 28,
+      "buildings": [
+        "CSGBox3D65",
+        "CSGBox3D70",
+        "CSGBox3D72",
+        "CSGBox3D73",
+        "CSGBox3D69"
+      ]
+    }
+  ],
+  "rail": {
+    "level": 2.0,
+    "start_height": 0.0,
+    "climb_length": 74.0,
+    "curve_trim": 22.0,
+    "width": 10.5,
+    "tunnel_z": -142.0,
+    "tunnel_length": 77,
+    "clearance": 5.5,
+    "end_z": -225
+  },
+  "grading": {
+    "sample_spacing": 0.5,
+    "bank_run": 6.0,
+    "building_apron": 1.2,
+    "stair_riser": 0.17,
+    "stair_landing_length": 1.2,
+    "road_max_grade": 0.32,
+    "path_max_grade": 0.36,
+    "stair_max_grade": 0.6
+  }
+}

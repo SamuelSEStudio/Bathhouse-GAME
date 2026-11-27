@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Tools/simple_interactable.gd" id="1_simple"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_simple"]
+size = Vector3(1, 1, 1)
+
+[node name="SimpleInteractable" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_simple")
+
+[node name="VisualMount" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_simple")

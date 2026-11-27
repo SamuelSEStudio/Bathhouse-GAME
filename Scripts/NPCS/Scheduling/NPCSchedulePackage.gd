@@ -97,10 +97,33 @@ func _matches_story_flags(world_state: WorldState) -> bool:
 
 
 func _matches_future_quest_state() -> bool:
-	# Placeholder for later quest integration.
-	# Future example:
-	# return QuestManager.matches_required_state(required_quest_state, blocked_quest_state)
+	var quest_manager: Node = _get_quest_manager()
+
+	if required_quest_state != &"":
+		if quest_manager == null or quest_manager.has_method("matches_quest_state_requirement") == false:
+			return false
+
+		if bool(quest_manager.call("matches_quest_state_requirement", required_quest_state)) == false:
+			return false
+
+	if blocked_quest_state != &"":
+		if quest_manager == null or quest_manager.has_method("matches_quest_state_requirement") == false:
+			return true
+
+		if bool(quest_manager.call("matches_quest_state_requirement", blocked_quest_state)):
+			return false
+
 	return true
+
+
+func _get_quest_manager() -> Node:
+	var main_loop: MainLoop = Engine.get_main_loop()
+	var scene_tree: SceneTree = main_loop as SceneTree
+
+	if scene_tree == null:
+		return null
+
+	return scene_tree.root.get_node_or_null("QuestManager")
 
 
 func get_debug_label() -> String:

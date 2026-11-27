@@ -53,6 +53,16 @@ func _get_movement_state() -> State:
 	var has_lr: bool = left or right
 	var has_fb: bool = fwd or back
 
+	var p: Player = player as Player
+	if p != null and p.is_orbit_target_relative_combat():
+		if has_fb and (fwd != back):
+			return forward_state if fwd else backward_state
+
+		if has_lr and (left != right):
+			return sidestep_stateI if left else sidestep_stateO
+
+		return null
+
 	if has_fb and (fwd != back):
 		return sidestep_stateI if fwd else sidestep_stateO
 

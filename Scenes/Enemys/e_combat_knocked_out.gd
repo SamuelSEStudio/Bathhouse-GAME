@@ -7,7 +7,8 @@ var _thug: ThugMid = null
 
 func enter(payload: Variant = null) -> void:
 	# Plays this state's inspector-assigned animation_name.
-	super(payload)
+	if not (payload is Dictionary and payload.get("keep_throw_pose", false)):
+		super(payload)
 
 	_thug = player as ThugMid
 	_combatant = player.get_node_or_null("Combatant") as Combatant

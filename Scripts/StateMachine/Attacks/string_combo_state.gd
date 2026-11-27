@@ -1,25 +1,33 @@
 extends State
 class_name StringComboState
 
+const PlaybackSettings = preload("res://Scripts/Game-Wide/Combat/AttackPlaybackSettings.gd")
+const HitboxSwitching = preload("res://Scripts/Game-Wide/Hitboxes/HitboxDynamicApplier.gd")
+
 @export var idle_state: State
 @export var steps: Array[StringComboStep] = []
 
 # Optional: hook into your existing ComboInput so special inputs still record
 @export var combo_ref: ComboInput
 
-# How long after total_time we still allow a "late" chain
+# How long after the step duration we still allow a queued late chain.
 @export_range(0.0, 0.4, 0.01)
 var late_chain_grace: float = 0.18
 
 var _step_index: int = 0
 var _t: float = 0.0
-var _queued_button: StringName = &""  # "P" or "K"
+var _queued_button: StringName = &""
+var _step_duration: float = 0.0
+var _cancel_window := Vector2(INF, INF)
+var _motion: PlaybackSettings.ForwardMotion
+var _motion_direction := Vector3.ZERO
+var _motion_duration := 0.0
 
 
 func enter(payload: Variant = null) -> void:
 	_step_index = 0
 	_t = 0.0
-	_queued_button = StringName("")
+	_queued_button = &""
 
 	if steps.is_empty():
 		return
@@ -28,12 +36,15 @@ func enter(payload: Variant = null) -> void:
 
 
 func exit() -> void:
-	# Nothing special yet
-	pass
+	if _motion != null and _motion.distance > 0.0:
+		PlaybackSettings.ForwardMotion.stop_body(player)
+	# stop(true) discards the source of the next state's blend.
+	PlaybackSettings.hold_for_blend(player.animation_player)
+	PlaybackSettings.clear_hitboxes(player)
+	HitboxSwitching.finish(player)
 
 
 func process_input(event: InputEvent) -> State:
-	# Record which attack button was pressed during this step
 	if event.is_action_pressed("Punch"):
 		_queued_button = &"P"
 	elif event.is_action_pressed("Kick"):
@@ -50,42 +61,71 @@ func process_input(event: InputEvent) -> State:
 
 
 func process_physics(delta: float) -> State:
-	if steps.is_empty():
+	if steps.is_empty() or steps[_step_index] == null:
 		return idle_state
 
+	if _motion != null and _motion.distance > 0.0:
+		_motion.move_body(player, _motion_direction, _t, delta, _motion_duration, _step_duration)
 	_t += delta
 	var step: StringComboStep = steps[_step_index]
-
-	var can_chain_now: bool = (_t >= step.cancel_open and _t <= step.cancel_close)
-
-	# Priority 1: chain inside cancel window if we have a queued button
-	if can_chain_now and _queued_button != StringName(""):
+	if _is_in_cancel_window() and _queued_button != &"":
 		if _try_chain(step):
 			return null
 
-	# Priority 2: step is over -> either late-chain or end combo
-	if _t >= step.total_time:
-		# Late-chain grace
-		if _queued_button != StringName("") and _t <= step.total_time + late_chain_grace:
+	if _t >= _step_duration:
+		if _queued_button != &"" and _t <= _step_duration + late_chain_grace:
 			if _try_chain(step):
 				return null
-
-		# No valid branch or no input -> go back to idle
 		return idle_state
 
 	return null
 
 
-func _try_chain(step: StringComboStep) -> bool:
-	var next_index: int = _get_next_index_for_button(step, _queued_button)
+func _is_in_cancel_window() -> bool:
+	return _t >= _cancel_window.x and _t <= _cancel_window.y
 
+
+func _try_chain(step: StringComboStep) -> bool:
+	var next_index := _get_next_index_for_button(step, _queued_button)
 	if next_index >= 0 and next_index < steps.size():
 		_advance_to_step(next_index)
 		return true
-
-	# No valid branch for that button on this step
-	_queued_button = StringName("")
+	_queued_button = &""
 	return false
+
+
+func is_combo_window_open() -> bool:
+	return get_combo_followup(&"P") >= 0 or get_combo_followup(&"K") >= 0
+
+
+func can_accept_combo_input() -> bool:
+	# Visual-only query: process_input buffers throughout the active step, and
+	# process_physics can consume that input in the cancel window OR at completion.
+	# A clipped/closed cancel window therefore does not prevent buffering a branch.
+	if _t < 0.0 or _t >= _step_duration:
+		return false
+	return _get_valid_combo_branch(&"P") >= 0 or _get_valid_combo_branch(&"K") >= 0
+
+
+func get_combo_followup(button: StringName) -> int:
+	# Read-only debug query for the cancel window, not the input buffer.
+	if not _is_in_cancel_window():
+		return -1
+	return _get_valid_combo_branch(button)
+
+
+func _get_valid_combo_branch(button: StringName) -> int:
+	if button != &"P" and button != &"K":
+		return -1
+	if _step_index < 0 or _step_index >= steps.size():
+		return -1
+	var step := steps[_step_index]
+	if step == null:
+		return -1
+	var next := _get_next_index_for_button(step, button)
+	if next >= 0 and next < steps.size() and steps[next] != null:
+		return next
+	return -1
 
 
 func _get_next_index_for_button(step: StringComboStep, button: StringName) -> int:
@@ -114,19 +154,32 @@ func _get_next_index_for_button(step: StringComboStep, button: StringName) -> in
 
 
 func _advance_to_step(index: int) -> void:
+	PlaybackSettings.hold_for_blend(player.animation_player)
 	_step_index = index
 	_t = 0.0
-	_queued_button = StringName("")
+	_queued_button = &""
 	_play_current_step()
 
 
 func _play_current_step() -> void:
+	if _motion != null and _motion.distance > 0.0:
+		PlaybackSettings.ForwardMotion.stop_body(player)
+	_motion = null
 	var step: StringComboStep = steps[_step_index]
-	player.animation_player.play(step.animation_name)
+	PlaybackSettings.clear_hitboxes(player)
+	if step == null:
+		HitboxSwitching.finish(player)
+		return
+	# Must happen before play(), which evaluates keys at the section start.
 	_apply_attack_move(step)
+	var settings = step.playback if step.playback != null else PlaybackSettings.new()
+	var section: Dictionary = settings.play(player.animation_player, step.animation_name, step.total_time)
+	_step_duration = section.duration
+	_motion = settings.forward_motion
+	_motion_direction = PlaybackSettings.ForwardMotion.direction_for(player)
+	_motion_duration = (section.end - section.start) / section.rate
+	_cancel_window = PlaybackSettings.cancel_window(section, step.cancel_open, step.cancel_close)
 
 
 func _apply_attack_move(step: StringComboStep) -> void:
-	# Currently not needed because your HitBoxes already carry AttackData.
-	# Later you can hook this into Combatant if you want a "current move" concept.
-	pass
+	HitboxSwitching.prepare(player, step.move_id, step.animation_name)

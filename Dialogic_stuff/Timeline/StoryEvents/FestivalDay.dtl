@@ -1,0 +1,5 @@
+[style]
+do GameManager.change_dialogue_cam("npc_close")
+StoreOwner: Festival day! I brought the good stock out for this stall.
+Player: The whole street feels different today.
+StoreOwner: That is the idea. Have a look while the lanterns are still up.

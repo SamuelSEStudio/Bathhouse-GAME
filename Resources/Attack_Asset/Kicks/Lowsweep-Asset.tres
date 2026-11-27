@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://c6s1vktptbt6u"]
+
+[ext_resource type="Resource" uid="uid://d04lavdj3sqai" path="res://Resources/Attack_gameplay_data/Kicks/LowSweep.tres" id="1_80hug"]
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="2_6aj5r"]
+
+[resource]
+script = ExtResource("2_6aj5r")
+move = &"LowSweep"
+data = ExtResource("1_80hug")
+bone_names = ["mixamorig_RightFoot"]
+node_name = &"HitBox_R_foot"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

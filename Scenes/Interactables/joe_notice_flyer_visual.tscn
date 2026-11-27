@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flyer"]
+albedo_color = Color(0.95, 0.92, 0.72, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_flyer"]
+material = SubResource("StandardMaterial3D_flyer")
+size = Vector3(0.75, 0.06, 1.0)
+
+[node name="JoeNoticeFlyerVisual" type="MeshInstance3D"]
+mesh = SubResource("BoxMesh_flyer")

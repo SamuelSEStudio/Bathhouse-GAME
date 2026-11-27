@@ -1,0 +1,42 @@
+[
+  {
+    "clip": "forward_hook_l_in_place",
+    "comparison": "forward_hook_l",
+    "approximate_distance_metres": 0.543,
+    "start_fraction": 0.231,
+    "end_fraction": 0.462,
+    "note": "Sampled original-minus-in-place horizontal hip displacement; approximate forward travel, not an exact root-motion curve. Fractions apply to the full untrimmed clip."
+  },
+  {
+    "clip": "forward_hook_r_in_place",
+    "comparison": "forward_hook_r",
+    "approximate_distance_metres": 0.653,
+    "start_fraction": 0.366,
+    "end_fraction": 0.61,
+    "note": "Sampled original-minus-in-place horizontal hip displacement; approximate forward travel, not an exact root-motion curve. Fractions apply to the full untrimmed clip."
+  },
+  {
+    "clip": "forward_straight_punch_l_in_place",
+    "comparison": "forward_straight_punch_l",
+    "approximate_distance_metres": 0.574,
+    "start_fraction": 0.38,
+    "end_fraction": 0.57,
+    "note": "Sampled original-minus-in-place horizontal hip displacement; approximate forward travel, not an exact root-motion curve. Fractions apply to the full untrimmed clip."
+  },
+  {
+    "clip": "forward_straight_punch_r_in_place",
+    "comparison": "forward_straight_punch_r",
+    "approximate_distance_metres": 0.654,
+    "start_fraction": 0.312,
+    "end_fraction": 0.562,
+    "note": "Sampled original-minus-in-place horizontal hip displacement; approximate forward travel, not an exact root-motion curve. Fractions apply to the full untrimmed clip."
+  },
+  {
+    "clip": "heavy_attack2_460313_in_place",
+    "comparison": "heavy_attack2_460313",
+    "approximate_distance_metres": 0.659,
+    "start_fraction": 0.13,
+    "end_fraction": 0.39,
+    "note": "Sampled original-minus-in-place horizontal hip displacement; approximate forward travel, not an exact root-motion curve. Fractions apply to the full untrimmed clip."
+  }
+]

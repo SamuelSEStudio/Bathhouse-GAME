@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dn5l7qgsq7b2a"]
+
+[ext_resource type="Script" uid="uid://b6o8tg4u5v3qd" path="res://Scripts/Game-Wide/Tools/combat_orbit_camera_3d.gd" id="1_kt3pv"]
+
+[node name="CombatOrbitCamera3D" type="Camera3D"]
+script = ExtResource("1_kt3pv")

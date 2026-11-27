@@ -2,6 +2,7 @@ extends Area3D
 class_name TrainingEntranceArea
 
 @export var entrance_id: StringName = &"park_train_01"
+@export var required_story_flag: StringName = &""
 @export_file("*.tscn")
 
 var practice_scene_path: String = "res://Scenes/Levels/world_park_practice.tscn"
@@ -20,6 +21,13 @@ func _on_body_entered(body: Node) -> void:
 	if !_armed:
 		return
 	if !(body is Player):
+		return
+
+	if _has_required_story_flag() == false:
+		print(
+			"Training entrance locked until story flag is set: %s"
+			% String(required_story_flag)
+		)
 		return
 
 	# NEW: one-shot per entrance (until you reset it)
@@ -41,3 +49,14 @@ func _on_body_entered(body: Node) -> void:
 	)
 
 	return
+
+
+func _has_required_story_flag() -> bool:
+	if required_story_flag == &"":
+		return true
+
+	var world_state: WorldState = get_node_or_null("/root/World_State") as WorldState
+	if world_state == null:
+		return false
+
+	return world_state.has_story_flag(required_story_flag)

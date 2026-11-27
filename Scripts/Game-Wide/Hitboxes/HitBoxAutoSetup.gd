@@ -2,6 +2,8 @@
 extends Node
 class_name HitboxAutoSetup
 
+const HitboxSettings = preload("res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd")
+
 @export var hitbox_scene: PackedScene
 @export var skel: Skeleton3D
 @export var profile: HitProfile
@@ -49,11 +51,6 @@ func _build_selected_btn(v: bool) -> void:
 		push_warning("[HitboxAutoSetup] No AttackAsset for move: \"%s\"" % String(selected_move))
 		return
 
-	var bone: StringName = _find_first_bone(skel, a.bone_names)
-	if String(bone) == "":
-		push_warning("[HitboxAutoSetup] Move \"%s\": none of these bones exist: %s" % [String(a.move), str(a.bone_names)])
-		return
-
 	_build_asset(a)
 func _build_all_btn(_v: bool) -> void:
 	if Engine.is_editor_hint():
@@ -72,13 +69,22 @@ func _remove_all_btn(_v: bool) -> void:
 
 func _build_asset(a: AttackAsset) -> void:
 	if skel == null or hitbox_scene == null or a == null: return
-	var bone := _find_first_bone(skel, a.bone_names)
-	if String(bone) == "": return
+	for settings in a.get_hitbox_settings():
+		if settings == null:
+			push_warning("[HitboxAutoSetup] Empty Hitboxes entry for move '%s'." % a.move)
+			continue
+		_build_hitbox(a, settings)
+
+func _build_hitbox(a: AttackAsset, settings: HitboxSettings) -> void:
+	var bone := _find_first_bone(skel, settings.bone_names)
+	if String(bone) == "":
+		push_warning("[HitboxAutoSetup] Move '%s': none of these bones exist: %s" % [a.move, str(settings.bone_names)])
+		return
 	var ba := _ensure_ba(skel, bone)          # BA_HIT_<bone>
-	var hb := ba.get_node_or_null(String(a.node_name)) as Area3D
+	var hb := ba.get_node_or_null(String(settings.node_name)) as Area3D
 	if hb == null:
 		hb = hitbox_scene.instantiate() as Area3D
-		hb.name = String(a.node_name)
+		hb.name = String(settings.node_name)
 		ba.add_child(hb, true)
 		hb.owner = ba.owner
 	# wire
@@ -86,11 +92,16 @@ func _build_asset(a: AttackAsset) -> void:
 	hb.collision_mask  = MASK_HITBOX
 	var h := hb as HitBox
 	if h:
-		h.owner_combatant_path = owner_combatant_path
+		# The exported path is relative to this setup node, not the nested hitbox.
+		var owning_combatant := get_node_or_null(owner_combatant_path)
+		if owning_combatant == null:
+			push_warning("HitboxAutoSetup: assign a valid owner_combatant_path.")
+		else:
+			h.owner_combatant_path = h.get_path_to(owning_combatant)
 		h.data                 = a.data
-		h.target_world_size    = a.target_world_size
-		h.target_world_offset  = a.target_world_offset
-		h.show_debug_mesh      = a.show_debug_mesh
+		h.target_world_size    = settings.target_world_size
+		h.target_world_offset  = settings.target_world_offset
+		h.show_debug_mesh      = settings.show_debug_mesh
 		h.enforce_world_space  = true
 	# unique editor shape
 	var col := hb.get_node_or_null("CollisionShape3D") as CollisionShape3D
@@ -105,12 +116,14 @@ func _build_asset(a: AttackAsset) -> void:
 	print("[HitboxAutoSetup] Built/updated hitbox for move \"%s\" at %s" % [String(a.move), hb.get_path()])
 
 func _remove_asset(a: AttackAsset) -> void:
-	var prefix := "BA_HIT_"
-	for c in skel.get_children():
-		var ba := c as BoneAttachment3D
-		if ba == null or not String(ba.name).begins_with(prefix): continue
-		var child := ba.get_node_or_null(String(a.node_name))
-		if child != null and child is Area3D:
+	if skel == null or a == null: return
+	for settings in a.get_hitbox_settings():
+		if settings == null: continue
+		var bone := _find_first_bone(skel, settings.bone_names)
+		var ba := skel.get_node_or_null("BA_HIT_%s" % bone) as BoneAttachment3D
+		if ba == null: continue
+		var child := ba.get_node_or_null(String(settings.node_name))
+		if child is Area3D:
 			child.queue_free()
 
 func _find_first_bone(s: Skeleton3D, names: PackedStringArray) -> StringName:

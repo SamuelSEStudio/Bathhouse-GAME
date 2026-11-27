@@ -10,4 +10,5 @@ location_id = &"corner_store_day"
 activity_id = &"Shopkepping"
 idle_animation = &"Sword_Attack_Standing"
 schedule_contexts = Array[StringName]([&"shop_open", &"at_counter"])
+blocked_story_flags = Array[StringName]([&"festival_day", &"store_emergency_closed"])
 metadata/_custom_type_script = "uid://4mm5fa5b8vuf"

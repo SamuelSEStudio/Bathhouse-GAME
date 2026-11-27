@@ -108,8 +108,12 @@ func try_request_attack(enemy: Node, role: StringName, lock_duration: float = -1
 	if _role_coordinator != null and not _role_coordinator.can_request_attack(enemy):
 		return _deny(enemy, role, "role cannot currently attack")
 
-	if _engagement_coordinator != null and not _engagement_coordinator.has_clear_engagement_lane(enemy):
-		return _deny(enemy, role, "engagement lane is blocked")
+	if _engagement_coordinator != null:
+		var lane_result: int = (
+			_engagement_coordinator.get_engagement_lane_result(enemy)
+		)
+		if lane_result != EnemyEngagementCoordinator.EngagementLaneResult.CLEAR:
+			return _deny(enemy, role, "engagement lane is %s" % _lane_result_to_string(lane_result))
 
 	if _attack_gap_timer > 0.0:
 		return _deny(enemy, role, "attack gap is active")
@@ -208,3 +212,17 @@ func _on_enemy_died(enemy: Node) -> void:
 func _debug(message: String) -> void:
 	if _debug_enabled:
 		print("EnemyAttackCoordinator: ", message)
+
+
+func _lane_result_to_string(result: int) -> String:
+	match result:
+		EnemyEngagementCoordinator.EngagementLaneResult.SCREENED_BY_ALLY:
+			return "screened by ally"
+		EnemyEngagementCoordinator.EngagementLaneResult.TOO_FAR:
+			return "too far"
+		EnemyEngagementCoordinator.EngagementLaneResult.BAD_ANGLE:
+			return "bad angle"
+		EnemyEngagementCoordinator.EngagementLaneResult.NO_VALID_TARGET:
+			return "missing valid target"
+
+	return "blocked"

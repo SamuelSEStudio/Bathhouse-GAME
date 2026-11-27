@@ -9,7 +9,8 @@ var _combatant: Combatant = null
 
 func enter(payload: Variant = null) -> void:
 	# Plays animation_name via State.enter()
-	super(payload)
+	if not (payload is Dictionary and payload.get("keep_throw_pose", false)):
+		super(payload)
 
 	# Freeze immediately
 	player.velocity = Vector3.ZERO

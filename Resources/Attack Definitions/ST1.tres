@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackHitDefinition" format=3 uid="uid://bthj6p86pwhjv"]
+
+[ext_resource type="Resource" uid="uid://do43a42malsm5" path="res://Resources/Attack_gameplay_data/Punches/Straight.tres" id="1_30hre"]
+[ext_resource type="Script" uid="uid://2xpwuybyjs7v" path="res://Scripts/Game-Wide/Combat/AttackHitDefinition.gd" id="1_f4au7"]
+
+[resource]
+script = ExtResource("1_f4au7")
+hit_id = &"ST1"
+normal_data = ExtResource("1_30hre")
+metadata/_custom_type_script = "uid://2xpwuybyjs7v"

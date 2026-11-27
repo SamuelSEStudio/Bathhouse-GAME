@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryEventDefinition" format=3]
+
+[ext_resource type="Script" path="res://Scripts/StoryEvents/StoryEventDefinition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+event_id = &"event_next_morning_rumour"
+display_name = "Next Morning Rumour"
+description = "Marks the morning after the town rumour quest has been completed."
+flags_to_set_on_start = Array[StringName]([&"next_morning_rumour"])
+remove_overlay_on_end = true
+metadata/_custom_type_script = "res://Scripts/StoryEvents/StoryEventDefinition.gd"

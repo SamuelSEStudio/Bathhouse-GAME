@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestRegistry" format=3 uid="uid://b8w53srqkap7c"]
+
+[ext_resource type="Script" uid="uid://bmmha800yov2n" path="res://Scripts/Game-Wide/Quests/QuestRegistry.gd" id="1"]
+[ext_resource type="Script" uid="uid://b4e1ym4koiim4" path="res://Scripts/Game-Wide/Quests/QuestDefinition.gd" id="2"]
+[ext_resource type="Resource" uid="uid://cpms2s5hb4w2a" path="res://Resources/Quests/QuestAskAroundTown.tres" id="3"]
+[ext_resource type="Resource" uid="uid://blqcxt7w3w0oj" path="res://Resources/Quests/QuestBuyJoeCola.tres" id="4"]
+[ext_resource type="Resource" path="res://Resources/Quests/QuestJoeFlyerErrand.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+quests = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])

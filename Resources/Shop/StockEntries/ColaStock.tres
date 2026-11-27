@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_wsbqj")
 item = ExtResource("1_tuuq1")
+stock_amount = 3
 metadata/_custom_type_script = "uid://dnilx8ahtku0x"

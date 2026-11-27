@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackPlaybackSettings" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Combat/AttackPlaybackSettings.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Combat/PlaybackForwardMotion.gd" id="2"]
+
+[sub_resource type="Resource" id="ForwardMotion"]
+script = ExtResource("2")
+distance = 0.659
+start_fraction = 0.13
+end_fraction = 0.39
+
+[resource]
+script = ExtResource("1")
+blend_time = 0.04
+duration_override = -1.0
+forward_motion = SubResource("ForwardMotion")

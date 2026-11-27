@@ -6,7 +6,7 @@ class_name HitProfile
 
 func find_by_move(move: StringName) -> AttackAsset:
 	for a in attacks:
-		if a.move == move:
+		if a != null and a.move == move:
 			return a
 	return null
 

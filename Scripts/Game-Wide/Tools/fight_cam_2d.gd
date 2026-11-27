@@ -27,6 +27,7 @@ class_name FightCam2D
 var _smoothed_center: Vector3 = Vector3.ZERO
 var _smoothed_flat_right: Vector3 = Vector3.RIGHT
 var _has_prev_frame: bool = false
+var _framing_targets: Array[Node3D] = []
 #var _targets: Array[Node3D] = []
 
 func _ready() -> void:
@@ -40,6 +41,18 @@ func set_player(n: Node3D) -> void:
 
 func set_opponent(n: Node3D) -> void:
 	opponent_ref = n
+
+
+func set_framing_targets(targets: Array[Node3D]) -> void:
+	_framing_targets.clear()
+
+	for target: Node3D in targets:
+		if target != null and not _framing_targets.has(target):
+			_framing_targets.append(target)
+
+
+func clear_framing_targets() -> void:
+	_framing_targets.clear()
 
 #func process(_dt: float) -> void:
 	#var cur: Camera3D = get_viewport().get_camera_3d()
@@ -67,10 +80,22 @@ func _physics_process(delta: float) -> void:
 	var center_raw: Vector3 = p
 	var have_enemy: bool = is_instance_valid(opponent_ref)
 	var e: Vector3 = p
+	var frame_positions: Array[Vector3] = []
+	frame_positions.append(p)
 	
 	if have_enemy:
 		e = _target_pos(opponent_ref, opponent_anchor)
 		center_raw = (p + e) * 0.5
+		frame_positions.append(e)
+
+	for target: Node3D in _framing_targets:
+		if not is_instance_valid(target) or target == player_ref or target == opponent_ref:
+			continue
+
+		frame_positions.append(_target_pos(target, null))
+
+	if frame_positions.size() > 2:
+		center_raw = _compute_positions_center(frame_positions)
 	
 	# --- 2. Raw lane-right vector (Tekken rail) ---
 	var flat_right_raw: Vector3
@@ -123,7 +148,7 @@ func _physics_process(delta: float) -> void:
 	# --- 5. Distance using your existing FOV logic, centered on smoothed center ---
 	var required_distance: float = min_distance
 	if have_enemy:
-		required_distance = _compute_required_distance(_smoothed_center, p, e, basis)
+		required_distance = _compute_required_distance_for_positions(_smoothed_center, frame_positions, basis)
 	required_distance = clamp(required_distance, min_distance, max_distance)
 	
 	# --- 6. Desired camera position in CAMERA-LOCAL axes ---
@@ -181,6 +206,13 @@ func _physics_process(delta: float) -> void:
 	#return acc / float(_targets.size())
 
 func _compute_required_distance(center: Vector3, p: Vector3, e: Vector3, basis: Basis) -> float:
+	var positions: Array[Vector3] = []
+	positions.append(p)
+	positions.append(e)
+	return _compute_required_distance_for_positions(center, positions, basis)
+
+
+func _compute_required_distance_for_positions(center: Vector3, positions: Array[Vector3], basis: Basis) -> float:
 	# Compute screen-space extents in camera local axes
 	var half_vfov: float = deg_to_rad(fov) * 0.5                          # vertical FOV
 	var aspect: float = float(get_viewport().size.x) / float(get_viewport().size.y)
@@ -189,7 +221,7 @@ func _compute_required_distance(center: Vector3, p: Vector3, e: Vector3, basis: 
 	var max_h: float = 0.0
 	var max_v: float = 0.0
 
-	for pos: Vector3 in [p,e]:
+	for pos: Vector3 in positions:
 		var rel: Vector3 = pos - center
 		#var offset: Vector3 = n.global_transform.origin - center
 		var h_off: float = rel.dot(basis.x)#right
@@ -200,6 +232,15 @@ func _compute_required_distance(center: Vector3, p: Vector3, e: Vector3, basis: 
 	var dist_h: float = (max_h / tan(half_hfov)) 
 	var dist_v: float = (max_v / tan(half_vfov)) 
 	return max(dist_h, dist_v) * padding
+
+
+func _compute_positions_center(positions: Array[Vector3]) -> Vector3:
+	var center: Vector3 = Vector3.ZERO
+
+	for pos: Vector3 in positions:
+		center += pos
+
+	return center / float(maxi(positions.size(), 1))
 
 #func _refresh_targets() -> void:
 	#_targets.clear()

@@ -1,0 +1,652 @@
+[gd_scene format=4 uid="uid://bnov1aw2hxdwt"]
+
+[ext_resource type="Texture2D" uid="uid://c8arnlq67qi7" path="res://Assets/textures/grids/Dark/texture_05.png" id="1_bnj5r"]
+[ext_resource type="PackedScene" uid="uid://cteiei5ay12fg" path="res://Scenes/Prototype-models/house_basic.tscn" id="2_fvj1v"]
+[ext_resource type="PackedScene" uid="uid://brtb3jg60mu2x" path="res://Scenes/Prototype-models/cube_7.tscn" id="3_trv5l"]
+[ext_resource type="PackedScene" uid="uid://b7cch4cntp7p2" path="res://Scenes/Prototype-models/roof.tscn" id="4_bai0p"]
+[ext_resource type="PackedScene" uid="uid://c3mr3orx2w8q6" path="res://Scenes/Player/player.tscn" id="10_fvj1v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5qlq"]
+albedo_texture = ExtResource("1_bnj5r")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ovbvf"]
+resource_name = "Material"
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_sjy6c"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1, 2),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAvwAAAAAAAIA/AACAvwAAgD8AAIC/AACAvwAAgD8AAIA/AACAvwAAAAAAAIC/AACAPwAAgD8AAIC/AACAPwAAAAAAAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIC/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7ax77"]
+resource_name = "cube7_Cube_007"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1, 2),
+"attribute_data": PackedByteArray("YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/YN99PYPgTz9g3309g+BPP2DffT2D4E8/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_ovbvf"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAvwAAAAAAAIA/AACAvwAAgD8AAIC/AACAvwAAgD8AAIA/AACAvwAAAAAAAIC/AACAvwAAAAAAAIC/AACAPwAAgD8AAIC/AACAvwAAgD8AAIC/AACAPwAAAAAAAIC/AACAPwAAAAAAAIC/AACAPwAAgD8AAIA/AACAPwAAgD8AAIC/AACAPwAAAAAAAIA/AACAPwAAAAAAAIA/AACAvwAAgD8AAIA/AACAPwAAgD8AAIA/AACAvwAAAAAAAIA/AACAvwAAAAAAAIC/AACAPwAAAAAAAIA/AACAPwAAAAAAAIC/AACAvwAAAAAAAIA/AACAPwAAgD8AAIC/AACAvwAAgD8AAIA/AACAvwAAgD8AAIC/AACAPwAAgD8AAIA/AAD/f////78AAP9/////vwAA/3////+/AAD/f////7//////////v/////////+//////////7//////////v////3////+/////f////7////9/////v////3////+//3//f////z//f/9/////P/9//3////8//3//f////z//fwAA////v/9/AAD///+//38AAP///7//fwAA////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_sjy6c")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1m1mw"]
+points = PackedVector3Array(-1, 0, -1, -1, 1, -1, 1, 0, -1, -1, 0, 1, -1, 1, 1, 1, 1, -1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ncmh"]
+resource_name = "Material"
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8odv0"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1, 2),
+"format": 34359742465,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAAAAIAAQAAAAQABAACAAMAAQAFAAMABQAEAAMAAQAEAAUA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AACAvwAAAAAAAIA/AACAvwAAAAAAAIC/AACAvwAAgD8AAACAAACAPwAAgD8AAACAAACAPwAAAAAAAIA/AACAPwAAAAAAAIC/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tydx6"]
+resource_name = "cone2_Cube_027"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1, 2),
+"attribute_data": PackedByteArray("YN99PYLgTz9g3309guBPP2DffT2C4E8/YN99PYLgTz9g3309guBPP2DffT2C4E8/YN99PYLgTz9g3309guBPP2DffT2C4E8/YN99PYLgTz9g3309guBPP2DffT2C4E8/YN99PYLgTz9g3309guBPP2DffT2C4E8/YN99PYLgTz9g3309guBPP2DffT2C4E8/"),
+"format": 34359742487,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUAAwAGAAQABwAIAAkACgALAAwACgANAAsADgAPABAADgARAA8A"),
+"material": SubResource("StandardMaterial3D_6ncmh"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("AACAvwAAAAAAAIA/AACAvwAAAAAAAIC/AACAvwAAgD8AAACAAACAvwAAAAAAAIC/AACAPwAAgD8AAACAAACAvwAAgD8AAACAAACAPwAAAAAAAIC/AACAPwAAAAAAAIC/AACAPwAAAAAAAIA/AACAPwAAgD8AAACAAACAPwAAAAAAAIA/AACAvwAAgD8AAACAAACAPwAAgD8AAACAAACAvwAAAAAAAIA/AACAvwAAAAAAAIC/AACAPwAAAAAAAIA/AACAPwAAAAAAAIC/AACAvwAAAAAAAIA/AAD/f////78AAP9/////vwAA/3////+//7///////7//v///////v/+///////+//7///////7////9/////v////3////+/////f////7//f/+/////P/9//7////8//3//v////z//f/+/////P/9/AAD///+//38AAP///7//fwAA////v/9/AAD///+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_8odv0")
+
+[sub_resource type="Environment" id="Environment_vgmy3"]
+background_energy_multiplier = 6.35
+
+[node name="Node3D" type="Node3D" unique_id=1115471947]
+
+[node name="Floor7" type="CSGBox3D" parent="." unique_id=932884787]
+transform = Transform3D(1, 0, 0, 0, 0.999959, 0.009023577, 0, -0.009023577, 0.999959, 8.143677, -1.0775719, -14.661976)
+material_override = SubResource("StandardMaterial3D_y5qlq")
+use_collision = true
+size = Vector3(216.27249, 1, 121.00133)
+
+[node name="House-Basic11" parent="." unique_id=1143362702 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.090581894, 0, 2.7522154)
+
+[node name="@Node3D@59067" parent="House-Basic11" unique_id=1575777099 instance=ExtResource("3_trv5l")]
+
+[node name="@MeshInstance3D@59065" type="MeshInstance3D" parent="House-Basic11/@Node3D@59067" unique_id=1355935049]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="@StaticBody3D@59066" type="StaticBody3D" parent="House-Basic11/@Node3D@59067" unique_id=217033435]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic11/@Node3D@59067/@StaticBody3D@59066" unique_id=285216453]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="@Node3D@59069" parent="House-Basic11" unique_id=877514843 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="@MeshInstance3D@59068" type="MeshInstance3D" parent="House-Basic11/@Node3D@59069" unique_id=1893400988]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic20" parent="." unique_id=1390825784 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(1.61764, 0, -1.9061064, 0, 2.5, 0, 1.9061064, 0, 1.61764, -4.092309, 0, -1.4947824)
+
+[node name="_Node3D_59067" parent="House-Basic20" unique_id=1232733718 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic20/_Node3D_59067" unique_id=702041067]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic20/_Node3D_59067" unique_id=701002671]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic20/_Node3D_59067/_StaticBody3D_59066" unique_id=1357936242]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic20" unique_id=2147124084 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic20/_Node3D_59069" unique_id=1784445588]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic21" parent="." unique_id=1994116463 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.0632029, 0, -1.4118055, 0, 2.5000002, 0, 1.4118055, 0, 2.0632029, -5.146924, 0, -11.212299)
+
+[node name="_Node3D_59067" parent="House-Basic21" unique_id=375552702 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic21/_Node3D_59067" unique_id=1505793794]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic21/_Node3D_59067" unique_id=14047349]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic21/_Node3D_59067/_StaticBody3D_59066" unique_id=443905284]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic21" unique_id=2099415623 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic21/_Node3D_59069" unique_id=1066601654]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic26" parent="." unique_id=1383898586 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.0632029, 0, -1.4118055, 0, 2.5000002, 0, 1.4118055, 0, 2.0632029, -13.734498, 0, -3.6793432)
+
+[node name="_Node3D_59067" parent="House-Basic26" unique_id=1379645715 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic26/_Node3D_59067" unique_id=868263196]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic26/_Node3D_59067" unique_id=301207755]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic26/_Node3D_59067/_StaticBody3D_59066" unique_id=615339365]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic26" unique_id=1752137847 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic26/_Node3D_59069" unique_id=686948657]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic29" parent="." unique_id=1153605107 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(-1.7744187, 0, -1.7610903, 0, 2.5, 0, 1.7610903, 0, -1.7744187, -13.734498, 0, 3.850419)
+
+[node name="_Node3D_59067" parent="House-Basic29" unique_id=342060712 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic29/_Node3D_59067" unique_id=1467856934]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic29/_Node3D_59067" unique_id=1245335969]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic29/_Node3D_59067/_StaticBody3D_59066" unique_id=1663955996]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic29" unique_id=16191356 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic29/_Node3D_59069" unique_id=1645588553]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic22" parent="." unique_id=1647493659 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.0231323, 0, -1.4686512, 0, 2.5000002, 0, 1.4686512, 0, 2.0231323, -7.1808176, 0, -12.64356)
+
+[node name="_Node3D_59067" parent="House-Basic22" unique_id=1809983208 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic22/_Node3D_59067" unique_id=1030876465]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic22/_Node3D_59067" unique_id=2036355095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic22/_Node3D_59067/_StaticBody3D_59066" unique_id=345628826]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic22" unique_id=1937035836 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic22/_Node3D_59069" unique_id=1224531950]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic12" parent="." unique_id=1241157408 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.090581894, 0, -2.2477846)
+
+[node name="_Node3D_59067" parent="House-Basic12" unique_id=1122912025 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic12/_Node3D_59067" unique_id=954920435]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic12/_Node3D_59067" unique_id=739617653]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic12/_Node3D_59067/_StaticBody3D_59066" unique_id=1583108240]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic12" unique_id=1248836522 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic12/_Node3D_59069" unique_id=1882808008]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic15" parent="." unique_id=2141648727 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.47807884, 0, -20.247784)
+
+[node name="_Node3D_59067" parent="House-Basic15" unique_id=1092599053 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic15/_Node3D_59067" unique_id=1055353544]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic15/_Node3D_59067" unique_id=784615310]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic15/_Node3D_59067/_StaticBody3D_59066" unique_id=1885456687]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic15" unique_id=1617906839 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic15/_Node3D_59069" unique_id=448900986]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic28" parent="." unique_id=2017686499 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -28.13218, 0, -14.499901)
+
+[node name="_Node3D_59067" parent="House-Basic28" unique_id=740998450 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic28/_Node3D_59067" unique_id=681040405]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic28/_Node3D_59067" unique_id=662380144]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic28/_Node3D_59067/_StaticBody3D_59066" unique_id=136318485]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic28" unique_id=1141520328 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic28/_Node3D_59069" unique_id=800444842]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic13" parent="." unique_id=520175987 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.9094181, 0, -10.247785)
+
+[node name="_Node3D_59067" parent="House-Basic13" unique_id=1622616936 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic13/_Node3D_59067" unique_id=1549874671]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic13/_Node3D_59067" unique_id=401423125]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic13/_Node3D_59067/_StaticBody3D_59066" unique_id=667826205]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic13" unique_id=371083385 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic13/_Node3D_59069" unique_id=150727983]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic24" parent="." unique_id=626762105 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(-1.7484555e-07, 0, -2.5, 0, 2.4999998, 0, 3.9999998, 0, -1.0927846e-07, -23.178728, 0, -16.021793)
+
+[node name="_Node3D_59067" parent="House-Basic24" unique_id=62213031 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic24/_Node3D_59067" unique_id=376522106]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic24/_Node3D_59067" unique_id=635344021]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic24/_Node3D_59067/_StaticBody3D_59066" unique_id=1422589605]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic24" unique_id=539897581 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic24/_Node3D_59069" unique_id=1168343948]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic25" parent="." unique_id=1960774569 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(-3.9999995, 0, 2.1855692e-07, 0, 2.4999998, 0, -3.4969108e-07, 0, -2.5, -16.474396, 0, -7.0575724)
+
+[node name="_Node3D_59067" parent="House-Basic25" unique_id=1034773433 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic25/_Node3D_59067" unique_id=419084821]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic25/_Node3D_59067" unique_id=973462150]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic25/_Node3D_59067/_StaticBody3D_59066" unique_id=1768785336]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic25" unique_id=363601748 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic25/_Node3D_59069" unique_id=2137269293]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic17" parent="." unique_id=1811299669 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(6.4, 0, 0, 0, 4, 0, 0, 0, 4, 16.549417, 0, -11.926943)
+
+[node name="_Node3D_59067" parent="House-Basic17" unique_id=2017674719 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic17/_Node3D_59067" unique_id=742957825]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic17/_Node3D_59067" unique_id=1145349074]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic17/_Node3D_59067/_StaticBody3D_59066" unique_id=1007930432]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic17" unique_id=2049004126 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic17/_Node3D_59069" unique_id=855775346]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic31" parent="." unique_id=526893559 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(6.4, 0, 0, 0, 4, 0, 0, 0, 4, 16.365328, 0, -25.725784)
+
+[node name="_Node3D_59067" parent="House-Basic31" unique_id=348765678 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic31/_Node3D_59067" unique_id=687964103]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic31/_Node3D_59067" unique_id=1411849610]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic31/_Node3D_59067/_StaticBody3D_59066" unique_id=1258080582]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic31" unique_id=1637988494 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic31/_Node3D_59069" unique_id=1861866691]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic23" parent="." unique_id=664966885 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(6.4, 0, 0, 0, 4, 0, 0, 0, 4, -14.669834, 0, -15.994741)
+
+[node name="_Node3D_59067" parent="House-Basic23" unique_id=305435540 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic23/_Node3D_59067" unique_id=1678584894]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic23/_Node3D_59067" unique_id=868587487]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic23/_Node3D_59067/_StaticBody3D_59066" unique_id=1593370034]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic23" unique_id=2037020228 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic23/_Node3D_59069" unique_id=1682489900]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic36" parent="." unique_id=883087437 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(6.4, 0, 0, 0, 4, 0, 0, 0, 4, -24.034374, 0, -5.5322886)
+
+[node name="_Node3D_59067" parent="House-Basic36" unique_id=1884464154 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic36/_Node3D_59067" unique_id=1389252851]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic36/_Node3D_59067" unique_id=587438201]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic36/_Node3D_59067/_StaticBody3D_59066" unique_id=1072098985]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic36" unique_id=922686244 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic36/_Node3D_59069" unique_id=2079835105]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic27" parent="." unique_id=2131229165 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(6.4, 0, 0, 0, 4, 0, 0, 0, 4, -16.779064, 0, -0.17552948)
+
+[node name="_Node3D_59067" parent="House-Basic27" unique_id=1790927291 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic27/_Node3D_59067" unique_id=586078665]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic27/_Node3D_59067" unique_id=977038224]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic27/_Node3D_59067/_StaticBody3D_59066" unique_id=1111463804]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic27" unique_id=1994225441 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic27/_Node3D_59069" unique_id=507949300]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic30" parent="." unique_id=784572983 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(5.5563617, 0, -1.9849873, 0, 4, 0, 3.1759796, 0, 3.4727259, -2.6226683, 0, 8.959098)
+
+[node name="_Node3D_59067" parent="House-Basic30" unique_id=1203172676 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic30/_Node3D_59067" unique_id=535511184]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic30/_Node3D_59067" unique_id=1917782106]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic30/_Node3D_59067/_StaticBody3D_59066" unique_id=1475349603]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic30" unique_id=33518461 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic30/_Node3D_59069" unique_id=1270610809]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic32" parent="." unique_id=1382025711 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4.6891103, 0, -2.7223208, 0, 4, 0, 4.3557134, 0, 2.9306943, 20.587328, 0, -29.010317)
+
+[node name="_Node3D_59067" parent="House-Basic32" unique_id=656552903 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic32/_Node3D_59067" unique_id=247401607]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic32/_Node3D_59067" unique_id=1886413796]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic32/_Node3D_59067/_StaticBody3D_59066" unique_id=1102697579]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic32" unique_id=1119357006 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic32/_Node3D_59069" unique_id=244109328]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic33" parent="." unique_id=975316604 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4.6891103, 0, -2.7223208, 0, 4, 0, 4.3557134, 0, 2.9306943, 17.779396, 0, 2.876977)
+
+[node name="_Node3D_59067" parent="House-Basic33" unique_id=880098597 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic33/_Node3D_59067" unique_id=852429076]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic33/_Node3D_59067" unique_id=220059420]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic33/_Node3D_59067/_StaticBody3D_59066" unique_id=739178809]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic33" unique_id=642225673 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic33/_Node3D_59069" unique_id=1087809901]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic35" parent="." unique_id=720503334 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4.6891103, 0, -2.7223208, 0, 4, 0, 4.3557134, 0, 2.9306943, 4.564514, 0, 12.3810215)
+
+[node name="_Node3D_59067" parent="House-Basic35" unique_id=1293051445 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic35/_Node3D_59067" unique_id=1902858064]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic35/_Node3D_59067" unique_id=563787037]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic35/_Node3D_59067/_StaticBody3D_59066" unique_id=1128549708]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic35" unique_id=1032481145 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic35/_Node3D_59069" unique_id=1521103004]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic14" parent="." unique_id=208758882 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.9094181, 0, -15.247785)
+
+[node name="_Node3D_59067" parent="House-Basic14" unique_id=1272579216 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic14/_Node3D_59067" unique_id=1149756341]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic14/_Node3D_59067" unique_id=1488829157]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic14/_Node3D_59067/_StaticBody3D_59066" unique_id=750027716]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic14" unique_id=268626486 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic14/_Node3D_59069" unique_id=431159231]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic19" parent="." unique_id=1979445616 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(-1.7484555e-07, 0, 2.5, 0, 2.4999998, 0, -3.9999998, 0, -1.0927846e-07, -4.848974, 0, 1.1981912)
+
+[node name="_Node3D_59067" parent="House-Basic19" unique_id=384637871 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic19/_Node3D_59067" unique_id=1284410233]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic19/_Node3D_59067" unique_id=884069945]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic19/_Node3D_59067/_StaticBody3D_59066" unique_id=515423687]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic19" unique_id=381053965 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic19/_Node3D_59069" unique_id=1322789419]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic18" parent="." unique_id=988734944 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 14.224441, 0, -5.172842)
+
+[node name="_Node3D_59067" parent="House-Basic18" unique_id=1856340894 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic18/_Node3D_59067" unique_id=574870473]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic18/_Node3D_59067" unique_id=1538982571]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic18/_Node3D_59067/_StaticBody3D_59066" unique_id=245638766]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic18" unique_id=906578100 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic18/_Node3D_59069" unique_id=1242832899]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic34" parent="." unique_id=262263854 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 14.316489, 0, -1.2556994)
+
+[node name="_Node3D_59067" parent="House-Basic34" unique_id=1306176452 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic34/_Node3D_59067" unique_id=1776727831]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic34/_Node3D_59067" unique_id=691053437]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic34/_Node3D_59067/_StaticBody3D_59066" unique_id=1391242907]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic34" unique_id=47603761 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic34/_Node3D_59069" unique_id=1942886339]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="House-Basic16" parent="." unique_id=1294671365 instance=ExtResource("2_fvj1v")]
+transform = Transform3D(4, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.9094181, 0, -24.999811)
+
+[node name="_Node3D_59067" parent="House-Basic16" unique_id=834581764 instance=ExtResource("3_trv5l")]
+
+[node name="_MeshInstance3D_59065" type="MeshInstance3D" parent="House-Basic16/_Node3D_59067" unique_id=2124371154]
+mesh = SubResource("ArrayMesh_7ax77")
+skeleton = NodePath("")
+
+[node name="_StaticBody3D_59066" type="StaticBody3D" parent="House-Basic16/_Node3D_59067" unique_id=124462691]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="House-Basic16/_Node3D_59067/_StaticBody3D_59066" unique_id=948368838]
+shape = SubResource("ConvexPolygonShape3D_1m1mw")
+
+[node name="_Node3D_59069" parent="House-Basic16" unique_id=1209698040 instance=ExtResource("4_bai0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114655, 1.00065, 0.00428033)
+
+[node name="_MeshInstance3D_59068" type="MeshInstance3D" parent="House-Basic16/_Node3D_59069" unique_id=2083233562]
+mesh = SubResource("ArrayMesh_tydx6")
+skeleton = NodePath("")
+
+[node name="Player" parent="." unique_id=375775101 instance=ExtResource("10_fvj1v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.320784, -0.29093507, 16.88753)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1622392656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.770046, -7.8727837)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1410006759]
+environment = SubResource("Environment_vgmy3")

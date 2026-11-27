@@ -1,0 +1,252 @@
+{
+	"bone_map": {
+		"Head": "CC_Base_Head",
+		"Hips": "CC_Base_Pelvis",
+		"LeftArm": "CC_Base_L_Upperarm",
+		"LeftFoot": "CC_Base_L_Foot",
+		"LeftForeArm": "CC_Base_L_Forearm",
+		"LeftHand": "CC_Base_L_Hand",
+		"LeftHandIndex1": "CC_Base_L_Index1",
+		"LeftHandIndex2": "CC_Base_L_Index2",
+		"LeftHandIndex3": "CC_Base_L_Index3",
+		"LeftHandMiddle1": "CC_Base_L_Mid1",
+		"LeftHandMiddle2": "CC_Base_L_Mid2",
+		"LeftHandMiddle3": "CC_Base_L_Mid3",
+		"LeftHandPinky1": "CC_Base_L_Pinky1",
+		"LeftHandPinky2": "CC_Base_L_Pinky2",
+		"LeftHandPinky3": "CC_Base_L_Pinky3",
+		"LeftHandRing1": "CC_Base_L_Ring1",
+		"LeftHandRing2": "CC_Base_L_Ring2",
+		"LeftHandRing3": "CC_Base_L_Ring3",
+		"LeftHandThumb1": "CC_Base_L_Thumb1",
+		"LeftHandThumb2": "CC_Base_L_Thumb2",
+		"LeftHandThumb3": "CC_Base_L_Thumb3",
+		"LeftLeg": "CC_Base_L_Calf",
+		"LeftShoulder": "CC_Base_L_Clavicle",
+		"LeftToeBase": "CC_Base_L_ToeBase",
+		"LeftUpLeg": "CC_Base_L_Thigh",
+		"Neck": "CC_Base_NeckTwist01",
+		"RightArm": "CC_Base_R_Upperarm",
+		"RightFoot": "CC_Base_R_Foot",
+		"RightForeArm": "CC_Base_R_Forearm",
+		"RightHand": "CC_Base_R_Hand",
+		"RightHandIndex1": "CC_Base_R_Index1",
+		"RightHandIndex2": "CC_Base_R_Index2",
+		"RightHandIndex3": "CC_Base_R_Index3",
+		"RightHandMiddle1": "CC_Base_R_Mid1",
+		"RightHandMiddle2": "CC_Base_R_Mid2",
+		"RightHandMiddle3": "CC_Base_R_Mid3",
+		"RightHandPinky1": "CC_Base_R_Pinky1",
+		"RightHandPinky2": "CC_Base_R_Pinky2",
+		"RightHandPinky3": "CC_Base_R_Pinky3",
+		"RightHandRing1": "CC_Base_R_Ring1",
+		"RightHandRing2": "CC_Base_R_Ring2",
+		"RightHandRing3": "CC_Base_R_Ring3",
+		"RightHandThumb1": "CC_Base_R_Thumb1",
+		"RightHandThumb2": "CC_Base_R_Thumb2",
+		"RightHandThumb3": "CC_Base_R_Thumb3",
+		"RightLeg": "CC_Base_R_Calf",
+		"RightShoulder": "CC_Base_R_Clavicle",
+		"RightToeBase": "CC_Base_R_ToeBase",
+		"RightUpLeg": "CC_Base_R_Thigh",
+		"Spine": "CC_Base_Waist",
+		"Spine1": "CC_Base_Spine01",
+		"Spine2": "CC_Base_Spine02"
+	},
+	"clip": "leanback/lean_back",
+	"duration": 2.23333334922791,
+	"fps": 30.0,
+	"height_ratio": 0.948411591608377,
+	"mapped_bones": 52,
+	"max_head_hip_depth_m": 0.304300796240568,
+	"output": "res://Assets/Anims/leanback_player.tres",
+	"samples": [
+		{
+			"head": [
+				-0.0989664420485497,
+				1.39710247516632,
+				0.247878417372704
+			],
+			"hip": [
+				-0.000360140867996961,
+				0.871221423149109,
+				-0.000250212324317545
+			],
+			"time": 0.0
+		},
+		{
+			"head": [
+				-0.0944802463054657,
+				1.3964661359787,
+				0.25026273727417
+			],
+			"hip": [
+				-0.00126070959959179,
+				0.870825350284576,
+				-0.00031881092581898
+			],
+			"time": 0.166666666666667
+		},
+		{
+			"head": [
+				-0.0871647149324417,
+				1.39472925662994,
+				0.250664234161377
+			],
+			"hip": [
+				-0.00117552536539733,
+				0.870284736156464,
+				-0.00553173571825027
+			],
+			"time": 0.333333333333333
+		},
+		{
+			"head": [
+				-0.0801452398300171,
+				1.3888190984726,
+				0.240325152873993
+			],
+			"hip": [
+				-0.0115579785779119,
+				0.876741766929626,
+				-0.049760065972805
+			],
+			"time": 0.5
+		},
+		{
+			"head": [
+				-0.0810358226299286,
+				1.44089460372925,
+				-0.0788583382964134
+			],
+			"hip": [
+				-0.0280861109495163,
+				0.83969920873642,
+				-0.0747990533709526
+			],
+			"time": 0.666666666666667
+		},
+		{
+			"head": [
+				-0.0894291698932648,
+				1.28545439243317,
+				-0.320992410182953
+			],
+			"hip": [
+				-0.0322876535356045,
+				0.722453415393829,
+				-0.113159663975239
+			],
+			"time": 0.833333333333333
+		},
+		{
+			"head": [
+				-0.103086374700069,
+				1.34374701976776,
+				-0.214935109019279
+			],
+			"hip": [
+				-0.0358892157673836,
+				0.753524720668793,
+				-0.105629213154316
+			],
+			"time": 1.0
+		},
+		{
+			"head": [
+				-0.109565950930119,
+				1.41401398181915,
+				0.132924512028694
+			],
+			"hip": [
+				-0.0166576225310564,
+				0.8486088514328,
+				-0.0526988469064236
+			],
+			"time": 1.16666666666667
+		},
+		{
+			"head": [
+				-0.10842290520668,
+				1.37695777416229,
+				0.291463226079941
+			],
+			"hip": [
+				-0.0136857395991683,
+				0.880840659141541,
+				-0.0128375701606274
+			],
+			"time": 1.33333333333333
+		},
+		{
+			"head": [
+				-0.101806409657002,
+				1.38153922557831,
+				0.294093132019043
+			],
+			"hip": [
+				-0.0143100004643202,
+				0.877468645572662,
+				0.000658085802569985
+			],
+			"time": 1.5
+		},
+		{
+			"head": [
+				-0.107081353664398,
+				1.38649117946625,
+				0.276403367519379
+			],
+			"hip": [
+				-0.0105411987751722,
+				0.87515652179718,
+				-0.00166322512086481
+			],
+			"time": 1.66666666666667
+		},
+		{
+			"head": [
+				-0.108648009598255,
+				1.39172756671906,
+				0.257790625095367
+			],
+			"hip": [
+				-0.00625749677419662,
+				0.872000575065613,
+				-0.00210370542481542
+			],
+			"time": 1.83333333333333
+		},
+		{
+			"head": [
+				-0.104178674519062,
+				1.39475929737091,
+				0.250483781099319
+			],
+			"hip": [
+				-0.00247545097954571,
+				0.871554851531982,
+				-0.00212859478779137
+			],
+			"time": 2.0
+		},
+		{
+			"head": [
+				-0.100111044943333,
+				1.39636075496674,
+				0.248361200094223
+			],
+			"hip": [
+				-0.000288696377538145,
+				0.871297359466553,
+				-0.00109842163510621
+			],
+			"time": 2.16666666666667
+		}
+	],
+	"source": "res://Assets/Anims/leanbacktest.glb",
+	"source_sha256": "ad7c4b61930e92125cf85702d388406a20f4a30e1c188f493638f750af90639c",
+	"target": "res://Scenes/Player/player.tscn",
+	"target_bones": 65,
+	"tracks": 195
+}

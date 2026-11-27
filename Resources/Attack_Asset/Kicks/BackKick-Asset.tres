@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://bp0jk5d5st6kf"]
+
+[ext_resource type="Resource" uid="uid://cjef3h3xw0har" path="res://Resources/Attack_gameplay_data/Kicks/Back_kick.tres" id="1_76dva"]
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_vakis"]
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="2_cn2d6"]
+
+[resource]
+script = ExtResource("1_vakis")
+move = &"BackKick"
+data = ExtResource("1_76dva")
+bone_names = PackedStringArray("mixamorig_RightFoot")
+node_name = &"HitBox_R_foot"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

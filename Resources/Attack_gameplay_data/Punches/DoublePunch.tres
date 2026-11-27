@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cwfac2h8jdxdf"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_sdv33"]
+
+[resource]
+script = ExtResource("1_sdv33")
+name = &"DoublePunch"
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

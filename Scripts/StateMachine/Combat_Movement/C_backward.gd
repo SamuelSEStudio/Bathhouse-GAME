@@ -1,4 +1,4 @@
-extends State
+extends "res://Scripts/StateMachine/Combat_Movement/combat_step_state.gd"
 class_name PracticeBackwardState
 
 @export var idle_state: State
@@ -27,6 +27,10 @@ func _get_lane_dir() -> Vector3:
 	if player == null:
 		return depth_axis.normalized()
 
+	var p: Player = player as Player
+	if p != null and p.is_orbit_target_relative_combat():
+		return p.get_orbit_combat_lane_dir(opponent_body, depth_axis)
+
 	if opponent_body != null:
 		var p_pos: Vector3 = player.global_transform.origin
 		var e_pos: Vector3 = opponent_body.global_transform.origin
@@ -50,7 +54,7 @@ func _get_lane_dir() -> Vector3:
 
 
 func enter(payload: Variant = null) -> void:
-	super(payload)
+	_begin_step(idle_state.animation_name)
 	_locked_y = player.visuals.global_rotation.y
 
 
@@ -67,6 +71,7 @@ func process_input(event: InputEvent) -> State:
 	var right: bool = Input.is_action_pressed("Right")
 	var fwd: bool = Input.is_action_pressed("Forward")
 	var back: bool = Input.is_action_pressed("Backward")
+	var p: Player = player as Player
 
 	if Input.is_action_just_pressed("Punch"):
 		if combo_ref:
@@ -83,6 +88,18 @@ func process_input(event: InputEvent) -> State:
 			if s != null:
 				return s
 		return neutral_kick_state
+
+	if p != null and p.is_orbit_target_relative_combat():
+		if left or right:
+			return sidestep_state
+
+		if fwd and !back:
+			return forward_state
+
+		if !back:
+			return idle_state
+
+		return null
 
 	if fwd or back:
 		return sidestep_state
@@ -101,7 +118,7 @@ func _refresh_guard_animation() -> void:
 	if p != null and p.is_guarding():
 		play_state_animation(guarded_animation_name)
 	else:
-		play_state_animation(animation_name)
+		play_state_animation(_step_animation(idle_state.animation_name))
 
 
 func process_physics(delta: float) -> State:
@@ -119,10 +136,10 @@ func process_physics(delta: float) -> State:
 	var dir: Vector3 = -lane_dir
 
 	var p: Player = player as Player
-	var current_speed: float = speed
+	var current_speed: float = _step_speed(delta, speed)
 
 	if p != null:
-		current_speed = p.get_guard_modified_speed(speed)
+		current_speed = minf(current_speed, p.get_guard_modified_speed(speed))
 
 	player.velocity.x = dir.x * current_speed
 	player.velocity.z = dir.z * current_speed

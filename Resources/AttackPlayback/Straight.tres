@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AttackPlaybackSettings" format=3 uid="uid://1k05gp62bd46"]
+
+[ext_resource type="Script" uid="uid://bdqeao8vo1arx" path="res://Scripts/Game-Wide/Combat/AttackPlaybackSettings.gd" id="1_pb3g8"]
+
+[resource]
+script = ExtResource("1_pb3g8")
+metadata/_custom_type_script = "uid://bdqeao8vo1arx"

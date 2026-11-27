@@ -75,6 +75,23 @@ func open_service_for_profile(profile: NPCProfile, source_npc: Node = null) -> v
 			]
 		)
 
+	_open_service_definition(definition, source_npc)
+
+
+func open_service_by_id(service_id: StringName, source: Node = null) -> bool:
+	if service_id == &"":
+		push_warning("ServiceManager could not open service: service_id was empty.")
+		return false
+
+	var definition: ServiceDefinition = _get_service_definition(service_id)
+
+	if definition == null:
+		return false
+
+	return _open_service_definition(definition, source)
+
+
+func _open_service_definition(definition: ServiceDefinition, source: Node = null) -> bool:
 	if current_service_id != &"":
 		close_current_service()
 
@@ -82,7 +99,7 @@ func open_service_for_profile(profile: NPCProfile, source_npc: Node = null) -> v
 	current_shop_definition = definition.shop_definition
 	current_service_type = definition.service_type
 	current_service_id = definition.service_id
-	current_source_npc = source_npc
+	current_source_npc = source
 
 	service_open_requested.emit(
 		current_service_type,
@@ -90,21 +107,28 @@ func open_service_for_profile(profile: NPCProfile, source_npc: Node = null) -> v
 		current_source_npc
 	)
 
+	var opened: bool = false
+
 	match definition.service_type:
 		NPCProfile.ServiceType.SHOP:
-			_open_shop(definition, source_npc)
+			opened = _open_shop(definition, source)
 
 		NPCProfile.ServiceType.BATHHOUSE_COUNTER:
-			_open_service_ui(definition)
+			opened = _open_service_ui(definition)
 
 		NPCProfile.ServiceType.TRAINING:
-			_open_service_ui(definition)
+			opened = _open_service_ui(definition)
 
 		NPCProfile.ServiceType.INFORMATION:
-			_open_service_ui(definition)
+			opened = _open_service_ui(definition)
 
 		_:
-			_open_service_ui(definition)
+			opened = _open_service_ui(definition)
+
+	if opened == false:
+		_clear_current_service_state()
+
+	return opened
 
 
 func close_current_service() -> void:
@@ -117,14 +141,17 @@ func close_current_service() -> void:
 	_open_shop_ui = null
 
 	_unlock_player_input()
+	_clear_current_service_state()
 
+	service_closed.emit(closing_service_type, closing_service_id)
+
+
+func _clear_current_service_state() -> void:
 	current_service_id = &""
 	current_service_type = NPCProfile.ServiceType.NONE
 	current_source_npc = null
 	current_service_definition = null
 	current_shop_definition = null
-
-	service_closed.emit(closing_service_type, closing_service_id)
 
 
 func _get_service_definition(service_id: StringName) -> ServiceDefinition:
@@ -141,30 +168,30 @@ func _get_service_definition(service_id: StringName) -> ServiceDefinition:
 	return definition
 
 
-func _open_shop(definition: ServiceDefinition, source_npc: Node = null) -> void:
+func _open_shop(definition: ServiceDefinition, source_npc: Node = null) -> bool:
 	print("SHOP OPENED: %s" % String(definition.service_id))
 
 	shop_open_requested.emit(definition.service_id, source_npc)
-	_open_service_ui(definition)
+	return _open_service_ui(definition)
 
 
-func _open_service_ui(definition: ServiceDefinition) -> void:
+func _open_service_ui(definition: ServiceDefinition) -> bool:
 	if definition.ui_scene == null:
 		push_warning("ServiceDefinition has no UI scene: %s" % String(definition.service_id))
-		return
+		return false
 
 	var ui_instance: Node = definition.ui_scene.instantiate()
 
 	if ui_instance == null:
 		push_warning("Could not instantiate UI scene for service: %s" % String(definition.service_id))
-		return
+		return false
 
 	var shop_ui: PlaceholderShopUI = ui_instance as PlaceholderShopUI
 
 	if shop_ui == null:
 		push_warning("Service UI scene root must currently use PlaceholderShopUI.")
 		ui_instance.queue_free()
-		return
+		return false
 
 	_open_shop_ui = shop_ui
 	get_tree().root.add_child(_open_shop_ui)
@@ -173,6 +200,7 @@ func _open_service_ui(definition: ServiceDefinition) -> void:
 	_open_shop_ui.setup_service(definition)
 
 	_lock_player_input()
+	return true
 
 
 func _lock_player_input() -> void:

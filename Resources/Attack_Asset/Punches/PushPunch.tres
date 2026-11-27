@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://kkj5tlg4yyw6"]
+
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_gtaj1"]
+[ext_resource type="Resource" uid="uid://c0pjacrgrrimu" path="res://Resources/Attack_gameplay_data/Punches/PushPunch.tres" id="1_nuc5y"]
+
+[resource]
+script = ExtResource("1_gtaj1")
+move = &"PushPunch"
+data = ExtResource("1_nuc5y")
+bone_names = ["mixamorig_RightHand"]
+node_name = &"HitBox_R_hand"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

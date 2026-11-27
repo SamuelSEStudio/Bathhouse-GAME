@@ -18,12 +18,15 @@ var current_service_definition: ServiceDefinition = null
 var current_shop_definition: ShopDefinition = null
 var current_shop_id: StringName = &""
 var selected_entry: ShopStockEntry = null
+var status_message: String = ""
 
 
 func _ready() -> void:
 	buy_button.pressed.connect(_on_buy_pressed)
 	sell_button.pressed.connect(_on_sell_pressed)
 	exit_button.pressed.connect(_on_leave_pressed)
+	sell_button.disabled = true
+	sell_button.text = "Sell (later)"
 
 	_refresh_ui()
 	exit_button.grab_focus()
@@ -64,6 +67,10 @@ func _refresh_labels() -> void:
 		title_label.text = current_service_definition.display_name
 	else:
 		title_label.text = "SHOP"
+
+	if status_message != "":
+		shop_id_label.text = status_message
+		return
 
 	if current_shop_definition != null:
 		if current_shop_definition.description != "":
@@ -111,12 +118,14 @@ func _refresh_buy_button() -> void:
 		buy_button.disabled = true
 		return
 
-	buy_button.disabled = false
+	buy_button.disabled = selected_entry.is_in_stock() == false
 	buy_button.text = "Buy %s" % selected_entry.get_display_name()
 
 
 func _on_item_row_selected(entry: ShopStockEntry) -> void:
 	selected_entry = entry
+	status_message = ""
+	_refresh_labels()
 	_refresh_buy_button()
 
 	print("Selected shop item: %s" % selected_entry.get_display_name())
@@ -124,16 +133,39 @@ func _on_item_row_selected(entry: ShopStockEntry) -> void:
 
 func _on_buy_pressed() -> void:
 	if selected_entry == null:
-		print("No item selected.")
+		_show_status("Choose an item first.")
 		return
 
-	print(
-		"PLACEHOLDER BUY: %s for %s"
-		% [
-			selected_entry.get_display_name(),
-			str(selected_entry.get_price())
-		]
-	)
+	if selected_entry.item == null or selected_entry.item.item_id == &"":
+		_show_status("That item cannot be bought yet.")
+		return
+
+	if selected_entry.is_in_stock() == false:
+		_show_status("%s is out of stock." % selected_entry.get_display_name())
+		return
+
+	var player_inventory: PlayerInventoryService = _get_player_inventory()
+	if player_inventory == null:
+		_show_status("Player inventory is unavailable.")
+		return
+
+	var price: int = selected_entry.get_price()
+	if player_inventory.get_money() < price:
+		_show_status("Not enough money.")
+		return
+
+	if player_inventory.spend_money(price) == false:
+		_show_status("Not enough money.")
+		return
+
+	player_inventory.add_item(selected_entry.item.item_id, 1)
+	if selected_entry.has_limited_stock():
+		selected_entry.stock_amount = maxi(selected_entry.stock_amount - 1, 0)
+
+	_notify_quest_buy_item(selected_entry)
+	_notify_quest_spend_money(price)
+	_show_status("Bought %s." % selected_entry.get_display_name())
+	_refresh_ui()
 
 
 func _on_sell_pressed() -> void:
@@ -142,3 +174,42 @@ func _on_sell_pressed() -> void:
 
 func _on_leave_pressed() -> void:
 	close_requested.emit()
+
+
+func _notify_quest_buy_item(entry: ShopStockEntry) -> void:
+	if entry == null or entry.item == null or entry.item.item_id == &"":
+		return
+
+	var quest_manager: Node = get_tree().root.get_node_or_null("QuestManager")
+	if quest_manager != null and quest_manager.has_method("notify_event"):
+		print("SHOP QUEST EVENT: BUY_ITEM %s" % String(entry.item.item_id))
+		quest_manager.call(
+			"notify_event",
+			QuestEnums.ObjectiveType.BUY_ITEM,
+			entry.item.item_id,
+			1
+		)
+
+
+func _notify_quest_spend_money(amount: int) -> void:
+	if amount <= 0:
+		return
+
+	var quest_manager: Node = get_tree().root.get_node_or_null("QuestManager")
+	if quest_manager != null and quest_manager.has_method("notify_event"):
+		print("SHOP QUEST EVENT: SPEND_MONEY %s" % str(amount))
+		quest_manager.call(
+			"notify_event",
+			QuestEnums.ObjectiveType.SPEND_MONEY,
+			&"money",
+			amount
+		)
+
+
+func _show_status(message: String) -> void:
+	status_message = message
+	_refresh_labels()
+
+
+func _get_player_inventory() -> PlayerInventoryService:
+	return get_tree().root.get_node_or_null("PlayerInventory") as PlayerInventoryService

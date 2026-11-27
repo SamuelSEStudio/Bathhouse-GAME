@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://t3whsor6lanf"]
+
+[ext_resource type="Script" uid="uid://b4e1ym4koiim4" path="res://Scripts/Game-Wide/Quests/QuestDefinition.gd" id="1_def"]
+[ext_resource type="Script" uid="uid://cro4pvi5nnt7s" path="res://Scripts/Game-Wide/Quests/QuestRewardDefinition.gd" id="2_a7pw3"]
+[ext_resource type="Script" uid="uid://eumxnjr337qo" path="res://Scripts/Game-Wide/Quests/QuestObjectiveDefinition.gd" id="2_obj"]
+[ext_resource type="Script" uid="uid://y1w1h6o2whk6" path="res://Scripts/Game-Wide/StoryEvents/StoryEventQueueRequest.gd" id="4_dolqn"]
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_inspect_flyer"]
+script = ExtResource("2_obj")
+objective_id = &"inspect_joe_notice_flyer"
+display_text = "Read Joe's notice board flyer."
+objective_type = 7
+target_id = &"joe_notice_flyer"
+optional = true
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_finish_joe_flyer_chat"]
+script = ExtResource("2_obj")
+objective_id = &"finish_joe_flyer_chat"
+display_text = "Ask Joe about the flyer."
+objective_type = 14
+target_id = &"StoreOwnerFlyerNotice"
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_buy_milk"]
+script = ExtResource("2_obj")
+objective_id = &"buy_notice_milk"
+display_text = "Buy a cold milk from Joe."
+objective_type = 11
+target_id = &"milk"
+flags_required = Array[StringName]([&"saw_joe_flyer"])
+flags_set_on_complete = Array[StringName]([&"joe_flyer_milk_bought", &"park_thug_encounter_unlocked"])
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_reach_park"]
+script = ExtResource("2_obj")
+objective_id = &"reach_park_after_milk"
+display_text = "Take the cold milk towards the park."
+objective_type = 6
+target_id = &"park"
+optional = true
+flags_required = Array[StringName]([&"joe_flyer_milk_bought"])
+
+[resource]
+script = ExtResource("1_def")
+quest_id = &"quest_joe_flyer_errand"
+display_name = "Notice Board Errand"
+description = "Joe's flyer mentions a simple errand. Ask him about it, buy a cold milk, then head towards the park."
+category = 4
+objectives = Array[ExtResource("2_obj")]([SubResource("QuestObjectiveDefinition_inspect_flyer"), SubResource("QuestObjectiveDefinition_finish_joe_flyer_chat"), SubResource("QuestObjectiveDefinition_buy_milk"), SubResource("QuestObjectiveDefinition_reach_park")])
+flags_set_on_start = Array[StringName]([&"joe_flyer_errand_started"])
+flags_set_on_complete = Array[StringName]([&"joe_flyer_errand_done", &"park_thug_encounter_unlocked"])

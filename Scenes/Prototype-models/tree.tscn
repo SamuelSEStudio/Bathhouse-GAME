@@ -1,6 +1,11 @@
-[gd_scene load_steps=5 format=4 uid="uid://ddixt50xy6hnp"]
+[gd_scene format=4 uid="uid://ddixt50xy6hnp"]
 
 [ext_resource type="PackedScene" uid="uid://crqemci7xk1ua" path="res://Scenes/Prototype-models/cone_4.tscn" id="1_3dayd"]
+[ext_resource type="Script" uid="uid://c2b3wiws3ochs" path="res://Scripts/Game-Wide/Tools/cinematic_interactable.gd" id="1_r6uvp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r6uvp"]
+radius = 0.2998047
+height = 1.7070313
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skdei"]
 resource_name = "Material"
@@ -40,18 +45,37 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_fqq43")
 
-[node name="Tree" type="Node3D"]
+[node name="Tree" type="Node3D" unique_id=1450364930]
 
-[node name="Cylinder_005" type="MeshInstance3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=1008740218]
+collision_layer = 9
+script = ExtResource("1_r6uvp")
+player_marker_path = NodePath("../Marker3D")
+use_interaction_camera = true
+interaction_camera_path = NodePath("../Camera3D")
+player_animation = &"kick"
+interact_name = "tree"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1676143952]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 2.498836, 0)
+shape = SubResource("CapsuleShape3D_r6uvp")
+
+[node name="Cylinder_005" type="MeshInstance3D" parent="." unique_id=1370142465]
 transform = Transform3D(0.430847, 0, 0, 0, 1, 0, 0, 0, 0.479193, 0.0172896, 0, -0.11582)
 mesh = SubResource("ArrayMesh_505p3")
 skeleton = NodePath("")
 
-[node name="cone4" parent="." instance=ExtResource("1_3dayd")]
+[node name="cone4" parent="." unique_id=1555050989 instance=ExtResource("1_3dayd")]
 transform = Transform3D(1.23429, 0, 0, 0, 1, 0, 0, 0, 1.16509, -0.0344024, 1.73456, -0.124412)
 
-[node name="cone5" parent="." instance=ExtResource("1_3dayd")]
+[node name="cone5" parent="." unique_id=1146111670 instance=ExtResource("1_3dayd")]
 transform = Transform3D(1.23429, 0, 0, 0, 1, 0, 0, 0, 1.16509, -0.0344024, 2.47637, -0.124412)
 
-[node name="cone6" parent="." instance=ExtResource("1_3dayd")]
+[node name="cone6" parent="." unique_id=1653475101 instance=ExtResource("1_3dayd")]
 transform = Transform3D(1.23429, 0, 0, 0, 1, 0, 0, 0, 1.16509, -0.0344024, 3.16701, -0.124412)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=246839184]
+transform = Transform3D(1, 0, 0, 0, 0.35841683, 0.9335617, 0, -0.9335617, 0.35841683, -0.35833263, 3.365213, 2.0001998)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1656867399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6013374)

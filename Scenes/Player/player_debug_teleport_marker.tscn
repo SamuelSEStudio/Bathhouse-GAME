@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Tools/debug_teleport_marker.gd" id="1_debug_teleport_marker"]
+[ext_resource type="PackedScene" uid="uid://bo6d04i5t4d4a" path="res://Scenes/Prototype-models/arrow.tscn" id="2_arrow"]
+
+[node name="PlayerTeleportMarker" type="Node3D"]
+script = ExtResource("1_debug_teleport_marker")
+
+[node name="arrow" parent="." instance=ExtResource("2_arrow")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 1.5, 0)

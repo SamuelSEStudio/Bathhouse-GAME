@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game-Wide/Tools/service_interactable.gd" id="1_service"]
+[ext_resource type="PackedScene" uid="uid://c3ug1mhsvynem" path="res://Assets/models/Dec-Importds/Vending.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vending"]
+size = Vector3(0.9, 1.9, 1.25)
+
+[node name="VendingMachine" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_service")
+interact_name = "Use vending machine"
+service_id = &"Vending"
+interaction_camera_path = NodePath("InteractionCamera")
+
+[node name="Visual" parent="." instance=ExtResource("2_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0.013, 0.99, 0)
+shape = SubResource("BoxShape3D_vending")
+
+[node name="InteractionCamera" type="Camera3D" parent="."]
+position = Vector3(0, 1.25, -2.4)
+rotation = Vector3(-0.10821, 3.14159, 0)
+current = false
+fov = 45.0

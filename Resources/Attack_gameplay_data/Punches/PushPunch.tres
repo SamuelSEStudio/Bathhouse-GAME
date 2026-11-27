@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://c0pjacrgrrimu"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_835oh"]
+
+[resource]
+script = ExtResource("1_835oh")
+name = &"PushPunch"
+damage = 2
+hitstun_frames = 60
+hitstop_frames = 10
+knockback = Vector3(0, 0.5, 0.5)
+pull_min_distance = 0.45
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

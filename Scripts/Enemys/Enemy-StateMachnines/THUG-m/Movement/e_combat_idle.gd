@@ -22,7 +22,8 @@ func enter(payload: Variant = null) -> void:
 
 func process_physics(delta: float) -> State:
 	# Keep visuals facing locked direction
-	player.visuals.global_rotation.y = _locked_rotation_y
+	if not (player is ThugMid and player.control_mode == ThugMid.ControlMode.TRAINING):
+		player.visuals.global_rotation.y = _locked_rotation_y
 
 	# Basic gravity & floor check (same as your other states)
 	player.velocity += player.get_gravity() * delta

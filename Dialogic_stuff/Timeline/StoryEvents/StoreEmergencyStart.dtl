@@ -1,0 +1,3 @@
+[style]
+Player: That notice says the corner store has closed for an emergency.
+[signal arg_type="1" arg="{\"story_event_action\":\"start\",\"event_id\":\"store_emergency_closed\"}"]

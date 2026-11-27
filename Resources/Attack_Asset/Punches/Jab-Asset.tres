@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackAsset" format=3 uid="uid://44rg57k6jynq"]
+
+[ext_resource type="Script" uid="uid://12yoflxygl6j" path="res://Scripts/Game-Wide/Combat/AttackAsset.gd" id="1_68h7a"]
+[ext_resource type="Resource" uid="uid://cajmrno8wry3q" path="res://Resources/Attack_gameplay_data/Punches/Jab.tres" id="1_q2wij"]
+[ext_resource type="Script" uid="uid://b26kcssddfdnr" path="res://Scripts/Game-Wide/Combat/AttackHitboxSettings.gd" id="2_mdxti"]
+
+[resource]
+script = ExtResource("1_68h7a")
+move = &"Jab"
+data = ExtResource("1_q2wij")
+bone_names = ["mixamorig_LeftHand"]
+node_name = &"HitBox_Lefthand"
+metadata/_custom_type_script = "uid://12yoflxygl6j"

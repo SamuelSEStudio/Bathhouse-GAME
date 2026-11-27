@@ -228,7 +228,12 @@ func interact() -> void:
 		face_player()
 
 	_register_npc_interaction()
+	_start_profile_interaction_quests()
 	_register_active_dialogue_npc(selected_timeline)
+	_notify_quest_event(
+		QuestEnums.ObjectiveType.TALK_TO_NPC,
+		_get_quest_npc_id()
+	)
 
 	interaction_started.emit(self, selected_timeline)
 
@@ -273,6 +278,51 @@ func _register_npc_interaction() -> void:
 
 	world_state.mark_npc_met(npc_profile.npc_id)
 	world_state.increment_npc_talk_count(npc_profile.npc_id)
+
+
+func _start_profile_interaction_quests() -> void:
+	if npc_profile == null:
+		return
+
+	if npc_profile.quests_to_start_on_interact.is_empty():
+		return
+
+	var quest_manager: QuestManagerService = get_tree().root.get_node_or_null("QuestManager") as QuestManagerService
+	if quest_manager == null:
+		push_warning("%s could not start interaction quests because QuestManager was missing." % name)
+		return
+
+	for quest_id: StringName in npc_profile.quests_to_start_on_interact:
+		if quest_id == &"":
+			continue
+
+		if quest_manager.is_quest_active(quest_id):
+			continue
+
+		if quest_manager.is_quest_completed(quest_id):
+			continue
+
+		quest_manager.start_quest_by_id(quest_id)
+
+
+func _get_quest_npc_id() -> StringName:
+	if npc_profile == null:
+		return &""
+
+	return npc_profile.npc_id
+
+
+func _notify_quest_event(
+	objective_type: QuestEnums.ObjectiveType,
+	target_id: StringName,
+	amount: int = 1
+) -> void:
+	if target_id == &"":
+		return
+
+	var quest_manager: Node = get_tree().root.get_node_or_null("QuestManager")
+	if quest_manager != null and quest_manager.has_method("notify_event"):
+		quest_manager.call("notify_event", objective_type, target_id, amount)
 
 
 func _get_world_state() -> WorldState:
@@ -351,6 +401,11 @@ func set_selfie_cam() -> void:
 func _on_dialogic_timeline_ended() -> void:
 	if _is_currently_interacting == false:
 		return
+
+	_notify_quest_event(
+		QuestEnums.ObjectiveType.COMPLETE_DIALOGUE,
+		_current_timeline_name
+	)
 
 	_is_currently_interacting = false
 	_current_timeline_name = &""

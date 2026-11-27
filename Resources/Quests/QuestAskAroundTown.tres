@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://cpms2s5hb4w2a"]
+
+[ext_resource type="Script" uid="uid://b4e1ym4koiim4" path="res://Scripts/Game-Wide/Quests/QuestDefinition.gd" id="1"]
+[ext_resource type="Script" uid="uid://eumxnjr337qo" path="res://Scripts/Game-Wide/Quests/QuestObjectiveDefinition.gd" id="2"]
+[ext_resource type="Script" uid="uid://cro4pvi5nnt7s" path="res://Scripts/Game-Wide/Quests/QuestRewardDefinition.gd" id="3"]
+[ext_resource type="Script" uid="uid://y1w1h6o2whk6" path="res://Scripts/Game-Wide/StoryEvents/StoryEventQueueRequest.gd" id="4"]
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_store_owner"]
+script = ExtResource("2")
+objective_id = &"talk_to_store_owner"
+display_text = "Talk to the corner store owner."
+objective_type = 0
+target_id = &"shopkeeper_joe"
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_fisherman"]
+script = ExtResource("2")
+objective_id = &"talk_to_fisherman"
+display_text = "Talk to the fisherman."
+objective_type = 0
+target_id = &"Fisherman"
+
+[sub_resource type="Resource" id="QuestRewardDefinition_money"]
+script = ExtResource("3")
+reward_id = &"reward_ask_around_money"
+reward_type = 0
+amount = 100
+display_text = "100 money"
+
+[sub_resource type="Resource" id="QuestRewardDefinition_start_buy_cola"]
+script = ExtResource("3")
+reward_id = &"reward_start_buy_cola"
+reward_type = 7
+target_id = &"quest_buy_joe_cola"
+display_text = "Started Pick Up A Cola"
+hidden = true
+
+[sub_resource type="Resource" id="StoryEventQueueRequest_next_morning"]
+script = ExtResource("4")
+story_event_id = &"event_next_morning_rumour"
+trigger_mode = 2
+required_time_block = &"morning"
+
+[resource]
+script = ExtResource("1")
+quest_id = &"quest_ask_around_town"
+display_name = "Ask Around Town"
+description = "Ask people around town about the rumours."
+quest_type = 4
+category = 2
+objectives = Array[ExtResource("2")]([SubResource("QuestObjectiveDefinition_store_owner"), SubResource("QuestObjectiveDefinition_fisherman")])
+rewards = Array[ExtResource("3")]([SubResource("QuestRewardDefinition_money"), SubResource("QuestRewardDefinition_start_buy_cola")])
+flags_set_on_complete = Array[StringName]([&"asked_around_town"])
+story_events_to_queue_on_complete = Array[ExtResource("4")]([SubResource("StoryEventQueueRequest_next_morning")])

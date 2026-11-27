@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://di50eo17ja8vb"]
+
+[ext_resource type="Script" uid="uid://dbdkh6cikc0ga" path="res://Scripts/Game-Wide/Combat/Attack_data.gd" id="1_32cdg"]
+
+[resource]
+script = ExtResource("1_32cdg")
+name = &"Straight"
+knockback = Vector3(0, 1, 0)
+knockback_mode = 1
+metadata/_custom_type_script = "uid://dbdkh6cikc0ga"

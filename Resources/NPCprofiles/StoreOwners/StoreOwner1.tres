@@ -6,15 +6,21 @@
 [ext_resource type="Resource" uid="uid://dqjq76kl0jetp" path="res://Resources/NPCprofiles/DialogueRules/StorOwnerMOrningRules.tres" id="3_8ygjr"]
 [ext_resource type="Resource" uid="uid://d0h4uqossp8pp" path="res://Resources/Schedules/StoreOwnerSCh.tres" id="3_ybbhl"]
 [ext_resource type="Resource" uid="uid://djwiwrxulb78q" path="res://Resources/NPCprofiles/DialogueRules/StoreOwnerDay.tres" id="4_1rscy"]
+[ext_resource type="Resource" path="res://Resources/NPCprofiles/DialogueRules/StoreOwnerFestivalDay.tres" id="5_festival"]
+[ext_resource type="Resource" path="res://Resources/NPCprofiles/DialogueRules/StoreOwnerEmergencyClosure.tres" id="6_emergency"]
+[ext_resource type="Resource" path="res://Resources/NPCprofiles/DialogueRules/StoreOwnerPostThugDefeated.tres" id="7_defeated"]
+[ext_resource type="Resource" path="res://Resources/NPCprofiles/DialogueRules/StoreOwnerFlyerNotice.tres" id="8_flyer"]
 
 [resource]
 script = ExtResource("1_bls6b")
+npc_id = &"shopkeeper_joe"
 display_name = "ShopKeeper Joe"
 role = "Local grocer"
 personality_type = 9
-dialogue_rules = Array[ExtResource("1_5fjbm")]([ExtResource("2_db7oe"), ExtResource("3_8ygjr"), ExtResource("4_1rscy")])
+dialogue_rules = Array[ExtResource("1_5fjbm")]([ExtResource("2_db7oe"), ExtResource("3_8ygjr"), ExtResource("4_1rscy"), ExtResource("5_festival"), ExtResource("6_emergency"), ExtResource("7_defeated"), ExtResource("8_flyer")])
 fallback_timeline = &"hello"
 schedule_resource = ExtResource("3_ybbhl")
+quests_to_start_on_interact = Array[StringName]([&"quest_ask_around_town"])
 service_type = 1
 service_id = &"corner_store"
 metadata/_custom_type_script = "uid://dedrk12jjdsyp"

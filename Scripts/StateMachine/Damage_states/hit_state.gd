@@ -6,7 +6,6 @@ class_name HitReactState
 #@export var combatant: Combatant      # set to this character's Combatant
 #@export var fallback_state: State           # e.g., your Idle or Move state
 #@export var blend_time: float = 0.05
-@export var freeze_motion_xz: bool = true
 
 # Optional: exported anim names so you can wire them in the inspector
 @export var default_anim: StringName = &"hit_generic"
@@ -15,17 +14,21 @@ class_name HitReactState
 @export var heavy_anim: StringName = &"hit_heavy"
 
 @export var knockback_damping: float = 8.0  # how quickly knockback velocity eases to 0
+@export var use_knockback: bool = true
 
 #var _combatant: Combatant
 var _machine: Node                          # parent state machine (no type coupling)
 var _t: float = 0.0 
 var _stun_time: float = 0.0
 var _knockback_velocity: Vector3 = Vector3.ZERO
+var _knockback_attack: AttackData
+var _knockback_attacker: Node3D
 var _current_reaction: StringName = &"" 
 
 func enter(payload: Variant = null) -> void:
 	_t = 0.0
 	_current_reaction = &""
+	_knockback_velocity = Vector3.ZERO
 
 	var attack: AttackData = null
 	var attacker_node: Node3D = null
@@ -40,6 +43,9 @@ func enter(payload: Variant = null) -> void:
 				attack = dict["attack"] as AttackData
 			if dict.has("attacker"):
 				attacker_node = dict["attacker"] as Node3D
+	_knockback_attack = attack
+	_knockback_attacker = attacker_node
+
 	if attack != null:
 		# --- HITSTUN ---
 		var fps: int = Engine.get_physics_ticks_per_second()
@@ -48,33 +54,29 @@ func enter(payload: Variant = null) -> void:
 		# --- ANIMATION CHOICE ---
 		_current_reaction = attack.reaction_id
 		_play_reaction_animation(_current_reaction)
-		# --- KNOCKBACK ---
-		# We treat attack.knockback as local to the attacker (e.g. backwards in their facing).
-		var world_kb: Vector3 = attack.knockback
+		if use_knockback and attack.apply_knockback:
+			var world_kb: Vector3 = attack.resolve_knockback(attacker_node, player)
 
-		if attacker_node != null:
-			world_kb = attacker_node.global_transform.basis * attack.knockback
-
-		# Travel roughly this displacement over the stun duration
-		var stun: float = max(_stun_time, 0.001)
-		_knockback_velocity = world_kb / stun
+			var stun: float = max(_stun_time, 0.001)
+			_knockback_velocity = world_kb / stun
 	else:
 		# No payload / no attack -> fallback
 		_stun_time = total_time
 		_play_reaction_animation(&"")
+	# A new strike refreshes the reaction even if its animation is already playing.
+	if payload is HitContext and player.animation_player.current_animation == animation_name:
+		player.animation_player.stop(true)
 	super(payload)
 	
 func process_physics(delta: float) -> State:
-	#TODO: make knockback a toggle.
 	# Apply knockback while reacting
-	if freeze_motion_xz:
-		# Lock player-driven XZ, but still allow hit knockback
-		player.velocity.x = _knockback_velocity.x
-		player.velocity.z = _knockback_velocity.z
-	else:
-		# Add knockback on top of any existing motion (if you ever want that)
-		player.velocity.x += _knockback_velocity.x
-		player.velocity.z += _knockback_velocity.z
+	# Reaction motion replaces locomotion; never accumulate the impulse each tick.
+	if _knockback_attack != null:
+		_knockback_velocity = _knockback_attack.constrain_pull_velocity(
+			_knockback_velocity, _knockback_attacker if is_instance_valid(_knockback_attacker) else null, player, delta
+		)
+	player.velocity.x = _knockback_velocity.x
+	player.velocity.z = _knockback_velocity.z
 
 	# Ease knockback velocity toward zero
 	_knockback_velocity = _knockback_velocity.move_toward(

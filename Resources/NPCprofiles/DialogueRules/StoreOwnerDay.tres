@@ -4,9 +4,13 @@
 
 [resource]
 script = ExtResource("1_i0if2")
-rule_id = &" store_owner_day_shop_open"
+rule_id = &"store_owner_day_shop_open"
 rule_name = "Store Owner Day Shop Open"
 priority = 30
-timeline_pool = Array[StringName]([&"AfternoontimeLIne"])
+timeline_pool = Array[StringName]([&"AfternoontimeLIne", &"StoreOwner"])
+selection_mode = 3
+sequence_loops = false
 required_schedule_contexts = Array[StringName]([&"shop_open"])
+blocked_story_flags = Array[StringName]([&"festival_day", &"store_emergency_closed"])
+valid_time_blocks_mask = 2
 metadata/_custom_type_script = "uid://duwldrtqsruw"

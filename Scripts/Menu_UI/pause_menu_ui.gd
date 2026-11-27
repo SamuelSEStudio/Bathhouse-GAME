@@ -6,6 +6,8 @@ class_name PauseMenuUI
 # Optional reset target: if set, Reset loads this scene.
 @export var reset_scene: PackedScene
 
+@export_file("*.tscn") var main_menu_scene_path: String = "res://Menus/main_menu.tscn"
+
 # Optional spawn-point reset: put a Marker3D at the start and add it to group "player_spawn"
 @export var spawn_group: StringName = &"player_spawn"
 @export var player_group: StringName = &"player"
@@ -25,7 +27,7 @@ func _ready() -> void:
 
 	resume_button.pressed.connect(_on_resume_pressed)
 	reset_button.pressed.connect(_on_reset_pressed)
-	exit_menu_button.pressed.connect(_on_exit_pressed)
+	exit_menu_button.pressed.connect(_on_exit_menu_pressed)
 	exit_game_button.pressed.connect(_on_exit_pressed)
 
 
@@ -80,6 +82,17 @@ func _on_reset_pressed() -> void:
 	get_tree().reload_current_scene()
 
 
+func _on_exit_menu_pressed() -> void:
+	# Scene changes detach this menu immediately; keep the tree reference.
+	var tree: SceneTree = get_tree()
+	var error: Error = tree.change_scene_to_file(main_menu_scene_path)
+	if error != OK:
+		push_warning("Could not open main menu: %s (error %s)." % [main_menu_scene_path, error])
+		return
+	tree.paused = false
+	Engine.time_scale = 1.0
+	Input.mouse_mode = mouse_mode_in_menu
+
+
 func _on_exit_pressed() -> void:
-	# For now, both "Exit to Menu" and "Exit Game" quit.
 	get_tree().quit()

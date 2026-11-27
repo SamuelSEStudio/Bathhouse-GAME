@@ -59,6 +59,7 @@ func _set_time_block(time_block: int) -> void:
 
 	world_state.set_time_block(time_block)
 	_refresh_all_npc_schedules()
+	_process_pending_story_events()
 
 	if print_debug:
 		print("Runtime debug time block set to: %s" % _get_time_block_label(time_block))
@@ -86,6 +87,12 @@ func _refresh_all_npc_schedules() -> void:
 
 func _get_world_state() -> WorldState:
 	return get_node_or_null("/root/World_State") as WorldState
+
+
+func _process_pending_story_events() -> void:
+	var story_manager: Node = get_node_or_null("/root/StoryEventManager")
+	if story_manager != null and story_manager.has_method("process_queued_story_events"):
+		story_manager.call("process_queued_story_events")
 
 
 func _print_runtime_root_children() -> void:

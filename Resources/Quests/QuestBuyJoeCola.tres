@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://blqcxt7w3w0oj"]
+
+[ext_resource type="Script" uid="uid://b4e1ym4koiim4" path="res://Scripts/Game-Wide/Quests/QuestDefinition.gd" id="1"]
+[ext_resource type="Script" uid="uid://eumxnjr337qo" path="res://Scripts/Game-Wide/Quests/QuestObjectiveDefinition.gd" id="2"]
+[ext_resource type="Script" uid="uid://cro4pvi5nnt7s" path="res://Scripts/Game-Wide/Quests/QuestRewardDefinition.gd" id="3"]
+[ext_resource type="Script" uid="uid://y1w1h6o2whk6" path="res://Scripts/Game-Wide/StoryEvents/StoryEventQueueRequest.gd" id="4_27510"]
+
+[sub_resource type="Resource" id="QuestObjectiveDefinition_buy_cola"]
+script = ExtResource("2")
+objective_id = &"buy_joe_cola"
+display_text = "Buy a cola from Joe after hearing the morning rumour."
+objective_type = 11
+target_id = &"cola"
+
+[resource]
+script = ExtResource("1")
+quest_id = &"quest_buy_joe_cola"
+display_name = "Pick Up A Cola"
+description = "Joe thinks a cold cola might settle the nerves before checking the park."
+quest_type = 5
+category = 4
+objectives = Array[ExtResource("2")]([SubResource("QuestObjectiveDefinition_buy_cola")])
+flags_set_on_complete = Array[StringName]([&"park_thug_encounter_unlocked"])

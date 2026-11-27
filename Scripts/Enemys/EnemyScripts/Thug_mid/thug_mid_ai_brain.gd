@@ -20,6 +20,15 @@ class_name ThugMidAIBrain
 @export_group("AI Update")
 @export var think_interval: float = 0.1
 
+@export_group("Throws")
+@export var can_throw: bool = true
+@export_range(0.0, 1.0, 0.05) var throw_chance: float = 0.2
+@export_range(0.0, 1.0, 0.05) var throw_chance_against_guard: float = 0.55
+@export var throw_cooldown: float = 4.0
+@export var throw_consider_interval: float = 0.8
+var _throw_cooldown_left: float = 0.0
+var _throw_consider_left: float = 0.0
+
 
 # =============================================================================
 # Fallback Values
@@ -156,6 +165,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	match character.control_mode:
+		ThugMid.ControlMode.TRAINING:
+			return
 		ThugMid.ControlMode.PLAYER:
 			return
 
@@ -253,6 +264,8 @@ func _apply_profile() -> void:
 # =============================================================================
 
 func _update_timers(delta: float) -> void:
+	_throw_cooldown_left = maxf(0.0, _throw_cooldown_left - delta)
+	_throw_consider_left = maxf(0.0, _throw_consider_left - delta)
 	_think_accum += delta
 
 	_time_since_any_action += delta
@@ -272,6 +285,12 @@ func _update_timers(delta: float) -> void:
 
 
 func _think(_delta: float) -> void:
+	if character == null or character.control_mode == ThugMid.ControlMode.TRAINING:
+		return
+	var throws := character.get_node_or_null("ThrowController") as ThrowController
+	if throws != null and not throws.phase.is_empty():
+		_stop_all_intent()
+		return
 	var target_node: Node3D = _get_target()
 	if target_node == null:
 		_stop_all_intent()
@@ -303,6 +322,9 @@ func _think(_delta: float) -> void:
 		_handle_hold_off_role(abs_depth, dir_toward_target, dir_away_from_target)
 		return
 
+	if _try_throw(throws):
+		return
+
 	if _try_start_guard(abs_depth):
 		return
 
@@ -328,6 +350,29 @@ func _think(_delta: float) -> void:
 # =============================================================================
 # Target / Lane Helpers
 # =============================================================================
+
+func _try_throw(throws: ThrowController) -> bool:
+	if not can_throw or throws == null or _throw_cooldown_left > 0.0 or _throw_consider_left > 0.0:
+		return false
+	if _time_since_any_action < shared_action_cooldown or not throws.can_start() or not throws.target_in_range(throws.w12):
+		return false
+	_throw_consider_left = throw_consider_interval
+	var target_combatant := character.combat_target.get_node_or_null("Combatant") as Combatant
+	var chance := throw_chance_against_guard if target_combatant != null and target_combatant.is_guard_active() else throw_chance
+	if randf() >= chance:
+		return false
+	var use_w09 := randf() < 0.5
+	var settings := throws.w09 if use_w09 else throws.w12
+	var duration := (settings.end_time - settings.start_time) / settings.playback_speed + settings.get_up_duration + 0.25
+	if use_attack_permission and not character.request_attack_permission(&"throw", duration):
+		return false
+	if not throws.try_start(use_w09):
+		character.release_attack_permission(false)
+		return false
+	_throw_cooldown_left = throw_cooldown
+	_time_since_any_action = 0.0
+	_stop_all_intent()
+	return true
 
 func _get_target() -> Node3D:
 	if target != null:

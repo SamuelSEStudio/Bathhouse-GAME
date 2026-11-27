@@ -1,18 +1,15 @@
-[gd_resource type="Resource" script_class="StringComboStep" load_steps=2 format=3 uid="uid://cdb8yxyj7sscr"]
+[gd_resource type="Resource" script_class="StringComboStep" format=3 uid="uid://cdb8yxyj7sscr"]
 
+[ext_resource type="Resource" uid="uid://bss18x6algeoi" path="res://Resources/AttackPlayback/InPlace/forward_hook_l_in_place.tres" id="1_4n4vx"]
 [ext_resource type="Script" uid="uid://bwh3t4vhxqxbf" path="res://Scripts/Game-Wide/Combat/StringComboStep.gd" id="1_bjpe1"]
 
 [resource]
 script = ExtResource("1_bjpe1")
-animation_name = &"cross"
-move_id = &"Straight"
-total_time = 0.93
-cancel_open = 0.72
-cancel_close = 0.88
+animation_name = &"dodge/forward_hook_l_in_place"
+move_id = &"FrontHook"
+total_time = 0.37
+cancel_open = 0.2
+cancel_close = 0.4
 next_on_p = 2
-next_on_k = -1
-next_on_p_forward = -1
-next_on_p_back = -1
-next_on_k_forward = -1
-next_on_k_back = -1
+playback = ExtResource("1_4n4vx")
 metadata/_custom_type_script = "uid://bwh3t4vhxqxbf"

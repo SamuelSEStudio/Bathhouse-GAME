@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="NPCSchedule" format=3 uid="uid://d0h4uqossp8pp"]
+[gd_resource type="Resource" script_class="NPCSchedule" load_steps=9 format=3 uid="uid://d0h4uqossp8pp"]
 
 [ext_resource type="Script" uid="uid://4mm5fa5b8vuf" path="res://Scripts/NPCS/Scheduling/NPCSchedulePackage.gd" id="1_rxgoe"]
 [ext_resource type="Resource" uid="uid://bhx7j41pficph" path="res://Resources/Schedules/Packages/StoreOwnerMorning.tres" id="2_af58l"]
@@ -6,9 +6,12 @@
 [ext_resource type="Resource" uid="uid://dnsprshlsm3qb" path="res://Resources/Schedules/Packages/StoreOwnerDay.tres" id="3_eoo63"]
 [ext_resource type="Resource" uid="uid://caecxf4qsqlvp" path="res://Resources/Schedules/Packages/StoreOwnerNight.tres" id="4_4klds"]
 [ext_resource type="Resource" uid="uid://5pseflctm68c" path="res://Resources/Schedules/Packages/StoreOwnerEvening.tres" id="5_f23tt"]
+[ext_resource type="Resource" path="res://Resources/Schedules/Packages/StoreOwnerFestivalDay.tres" id="6_festival"]
+[ext_resource type="Resource" path="res://Resources/Schedules/Packages/StoreOwnerEmergencyClosure.tres" id="7_emergency"]
+[ext_resource type="Resource" path="res://Resources/Schedules/Packages/StoreOwnerPostRumourMorning.tres" id="8_post_rumour"]
 
 [resource]
 script = ExtResource("2_i2bln")
 schedule_id = &"SOSched"
-packages = Array[ExtResource("1_rxgoe")]([ExtResource("2_af58l"), ExtResource("3_eoo63"), ExtResource("4_4klds"), ExtResource("5_f23tt")])
+packages = Array[ExtResource("1_rxgoe")]([ExtResource("2_af58l"), ExtResource("8_post_rumour"), ExtResource("3_eoo63"), ExtResource("5_f23tt"), ExtResource("4_4klds"), ExtResource("6_festival"), ExtResource("7_emergency")])
 metadata/_custom_type_script = "uid://csawltng3jqo4"

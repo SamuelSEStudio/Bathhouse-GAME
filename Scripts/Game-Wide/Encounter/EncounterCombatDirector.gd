@@ -59,6 +59,11 @@ func start_directing(
 func stop_directing() -> void:
 	_is_running = false
 
+	var player_body: Player = _get_body_from_combatant(_player_combatant) as Player
+	if player_body != null:
+		player_body.set_combat_movement_style(EncounterCombatProfile.CombatMovementStyle.SIDE_VIEW_LEGACY)
+		player_body.reset_orbit_combat_lane()
+
 	if attack_coordinator != null:
 		attack_coordinator.stop_coordinating()
 	if role_coordinator != null:
@@ -131,6 +136,16 @@ func _apply_profile_debug() -> void:
 func _configure_modules() -> void:
 	var player_body: Node3D = _get_body_from_combatant(_player_combatant)
 
+	var player: Player = player_body as Player
+	if player != null:
+		var movement_style: int = EncounterCombatProfile.CombatMovementStyle.SIDE_VIEW_LEGACY
+		if combat_profile != null:
+			movement_style = combat_profile.combat_movement_style
+
+		player.set_combat_movement_style(movement_style)
+		if movement_style == EncounterCombatProfile.CombatMovementStyle.ORBIT_TARGET_RELATIVE:
+			player.reset_orbit_combat_lane()
+
 	if role_coordinator != null:
 		role_coordinator.configure_from_profile(combat_profile, player_body, debug_group_combat)
 		role_coordinator.register_enemy_combatants(_enemy_combatants)
@@ -161,6 +176,7 @@ func _configure_modules() -> void:
 		encounter_camera_coordinator.configure_from_profile(
 			combat_profile,
 			player_body,
+			role_coordinator,
 			soft_lock_coordinator,
 			debug_group_combat
 		)

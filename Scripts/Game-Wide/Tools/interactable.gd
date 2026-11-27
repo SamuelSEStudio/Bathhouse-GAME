@@ -1,15 +1,34 @@
+class_name InteractableObject
 extends Area3D
 
-@export var interact_name: String
-@export var is_interactable:bool = true
+signal interacted(player: Player)
+
+@export_group("Interaction")
+@export var interact_name: String = ""
+@export var is_interactable: bool = true
+@export var requires_inspect_mode: bool = false
 
 
+func can_interact(player: Player) -> bool:
+	if player == null:
+		return false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+	if is_interactable == false:
+		return false
+
+	if requires_inspect_mode and player.first_person == false:
+		return false
+
+	return true
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func interact(player: Player) -> void:
+	if can_interact(player) == false:
+		return
+
+	if _perform_interaction(player):
+		interacted.emit(player)
+
+
+func _perform_interaction(_player: Player) -> bool:
+	return true

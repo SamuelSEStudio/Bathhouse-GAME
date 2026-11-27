@@ -1,0 +1,354 @@
+{
+	"clip": {
+		"bone_map": {
+			"Head": "CC_Base_Head",
+			"Hips": "CC_Base_Pelvis",
+			"LeftArm": "CC_Base_L_Upperarm",
+			"LeftFoot": "CC_Base_L_Foot",
+			"LeftForeArm": "CC_Base_L_Forearm",
+			"LeftHand": "CC_Base_L_Hand",
+			"LeftHandIndex1": "CC_Base_L_Index1",
+			"LeftHandIndex2": "CC_Base_L_Index2",
+			"LeftHandIndex3": "CC_Base_L_Index3",
+			"LeftHandMiddle1": "CC_Base_L_Mid1",
+			"LeftHandMiddle2": "CC_Base_L_Mid2",
+			"LeftHandMiddle3": "CC_Base_L_Mid3",
+			"LeftHandPinky1": "CC_Base_L_Pinky1",
+			"LeftHandPinky2": "CC_Base_L_Pinky2",
+			"LeftHandPinky3": "CC_Base_L_Pinky3",
+			"LeftHandRing1": "CC_Base_L_Ring1",
+			"LeftHandRing2": "CC_Base_L_Ring2",
+			"LeftHandRing3": "CC_Base_L_Ring3",
+			"LeftHandThumb1": "CC_Base_L_Thumb1",
+			"LeftHandThumb2": "CC_Base_L_Thumb2",
+			"LeftHandThumb3": "CC_Base_L_Thumb3",
+			"LeftLeg": "CC_Base_L_Calf",
+			"LeftShoulder": "CC_Base_L_Clavicle",
+			"LeftToeBase": "CC_Base_L_ToeBase",
+			"LeftUpLeg": "CC_Base_L_Thigh",
+			"Neck": "CC_Base_NeckTwist01",
+			"RightArm": "CC_Base_R_Upperarm",
+			"RightFoot": "CC_Base_R_Foot",
+			"RightForeArm": "CC_Base_R_Forearm",
+			"RightHand": "CC_Base_R_Hand",
+			"RightHandIndex1": "CC_Base_R_Index1",
+			"RightHandIndex2": "CC_Base_R_Index2",
+			"RightHandIndex3": "CC_Base_R_Index3",
+			"RightHandMiddle1": "CC_Base_R_Mid1",
+			"RightHandMiddle2": "CC_Base_R_Mid2",
+			"RightHandMiddle3": "CC_Base_R_Mid3",
+			"RightHandPinky1": "CC_Base_R_Pinky1",
+			"RightHandPinky2": "CC_Base_R_Pinky2",
+			"RightHandPinky3": "CC_Base_R_Pinky3",
+			"RightHandRing1": "CC_Base_R_Ring1",
+			"RightHandRing2": "CC_Base_R_Ring2",
+			"RightHandRing3": "CC_Base_R_Ring3",
+			"RightHandThumb1": "CC_Base_R_Thumb1",
+			"RightHandThumb2": "CC_Base_R_Thumb2",
+			"RightHandThumb3": "CC_Base_R_Thumb3",
+			"RightLeg": "CC_Base_R_Calf",
+			"RightShoulder": "CC_Base_R_Clavicle",
+			"RightToeBase": "CC_Base_R_ToeBase",
+			"RightUpLeg": "CC_Base_R_Thigh",
+			"Spine": "CC_Base_Waist",
+			"Spine1": "CC_Base_Spine01",
+			"Spine2": "CC_Base_Spine02"
+		},
+		"clip": "idle_sway",
+		"duration": 2.51666665077209,
+		"first_pose_foot_forward": [
+			-0.391642868518829,
+			0.0,
+			0.920117318630219
+		],
+		"fps": 30.0,
+		"height_ratio": 0.986410138930763,
+		"loop": true,
+		"mapped_bones": 52,
+		"max_head_hip_depth_m": 0.0908496230840683,
+		"new_idle_motion": {
+			"Head": {
+				"loop_seam_m": 0.0000391474750358611,
+				"max_horizontal_displacement_m": 0.202916741371155
+			},
+			"Hips": {
+				"loop_seam_m": 0.000000959322392191098,
+				"max_horizontal_displacement_m": 0.175598785281181
+			},
+			"LeftFoot": {
+				"loop_seam_m": 0.00000150825962919043,
+				"max_horizontal_displacement_m": 0.0227755438536406
+			},
+			"LeftToeBase": {
+				"loop_seam_m": 0.00000155348175212566,
+				"max_horizontal_displacement_m": 0.0110507886856794
+			},
+			"RightFoot": {
+				"loop_seam_m": 0.00000991493743640604,
+				"max_horizontal_displacement_m": 0.00811744388192892
+			},
+			"RightToeBase": {
+				"loop_seam_m": 0.00000581794574827654,
+				"max_horizontal_displacement_m": 0.00624877726659179
+			}
+		},
+		"old_idle_motion": {
+			"Head": {
+				"loop_seam_m": 0.0000390885652450379,
+				"max_horizontal_displacement_m": 0.0298668742179871
+			},
+			"Hips": {
+				"loop_seam_m": 0.000000894700008302607,
+				"max_horizontal_displacement_m": 0.000839055806864053
+			},
+			"LeftFoot": {
+				"loop_seam_m": 0.000000617365003563464,
+				"max_horizontal_displacement_m": 0.155872151255608
+			},
+			"LeftToeBase": {
+				"loop_seam_m": 0.000000670428050852934,
+				"max_horizontal_displacement_m": 0.164264872670174
+			},
+			"RightFoot": {
+				"loop_seam_m": 0.0000097212159744231,
+				"max_horizontal_displacement_m": 0.167792156338692
+			},
+			"RightToeBase": {
+				"loop_seam_m": 0.00000584934741709731,
+				"max_horizontal_displacement_m": 0.170101925730705
+			}
+		},
+		"samples": [
+			{
+				"head": [
+					-0.0700193047523499,
+					1.54121363162994,
+					0.0705074518918991
+				],
+				"hip": [
+					-0.0188010074198246,
+					0.995566189289093,
+					0.00872755609452724
+				],
+				"time": 0.0
+			},
+			{
+				"head": [
+					-0.0661792978644371,
+					1.53966009616852,
+					0.0963404327630997
+				],
+				"hip": [
+					-0.0179915390908718,
+					0.994073271751404,
+					0.0293365530669689
+				],
+				"time": 0.166666666666667
+			},
+			{
+				"head": [
+					-0.0573622547090054,
+					1.54288673400879,
+					0.153105601668358
+				],
+				"hip": [
+					-0.00813961215317249,
+					0.998031675815582,
+					0.0803954228758812
+				],
+				"time": 0.333333333333333
+			},
+			{
+				"head": [
+					-0.0366562120616436,
+					1.53681087493896,
+					0.212606117129326
+				],
+				"hip": [
+					0.0139703890308738,
+					0.99302864074707,
+					0.131988704204559
+				],
+				"time": 0.5
+			},
+			{
+				"head": [
+					-0.0189022552222013,
+					1.51120162010193,
+					0.264890044927597
+				],
+				"hip": [
+					0.026878722012043,
+					0.968260645866394,
+					0.177593052387238
+				],
+				"time": 0.666666666666667
+			},
+			{
+				"head": [
+					-0.0246375296264887,
+					1.52427887916565,
+					0.240744888782501
+				],
+				"hip": [
+					0.0222368724644184,
+					0.982098340988159,
+					0.149895265698433
+				],
+				"time": 0.833333333333333
+			},
+			{
+				"head": [
+					-0.0423513352870941,
+					1.54921722412109,
+					0.155737832188606
+				],
+				"hip": [
+					0.00721814250573516,
+					1.00667607784271,
+					0.0714325457811356
+				],
+				"time": 1.0
+			},
+			{
+				"head": [
+					-0.0562389455735683,
+					1.54833853244781,
+					0.0879601240158081
+				],
+				"hip": [
+					-0.0083041163161397,
+					1.00443613529205,
+					0.0165416914969683
+				],
+				"time": 1.16666666666667
+			},
+			{
+				"head": [
+					-0.0588044859468937,
+					1.54393064975739,
+					0.07799331843853
+				],
+				"hip": [
+					-0.0136218443512917,
+					0.999203383922577,
+					0.0101759331300855
+				],
+				"time": 1.33333333333333
+			},
+			{
+				"head": [
+					-0.0545241869986057,
+					1.55212807655334,
+					0.11859817057848
+				],
+				"hip": [
+					-0.00464970618486404,
+					1.00881290435791,
+					0.0394890643656254
+				],
+				"time": 1.5
+			},
+			{
+				"head": [
+					-0.0414418019354343,
+					1.54170548915863,
+					0.190282896161079
+				],
+				"hip": [
+					0.0138807948678732,
+					0.999352872371674,
+					0.106824204325676
+				],
+				"time": 1.66666666666667
+			},
+			{
+				"head": [
+					-0.0311456136405468,
+					1.51516628265381,
+					0.236598014831543
+				],
+				"hip": [
+					0.0245759300887585,
+					0.972869515419006,
+					0.153127104043961
+				],
+				"time": 1.83333333333333
+			},
+			{
+				"head": [
+					-0.0350984744727612,
+					1.52259838581085,
+					0.224201992154121
+				],
+				"hip": [
+					0.0193164590746164,
+					0.980784595012665,
+					0.136375516653061
+				],
+				"time": 2.0
+			},
+			{
+				"head": [
+					-0.0490319430828094,
+					1.54424524307251,
+					0.165885731577873
+				],
+				"hip": [
+					0.00627906527370214,
+					1.00152552127838,
+					0.0838971585035324
+				],
+				"time": 2.16666666666667
+			},
+			{
+				"head": [
+					-0.0648916661739349,
+					1.54661583900452,
+					0.103356912732124
+				],
+				"hip": [
+					-0.00894590746611357,
+					1.00226151943207,
+					0.0346552319824696
+				],
+				"time": 2.33333333333333
+			},
+			{
+				"head": [
+					-0.0706848874688149,
+					1.54186880588531,
+					0.070598378777504
+				],
+				"hip": [
+					-0.0187990311533213,
+					0.996286511421204,
+					0.0090673016384244
+				],
+				"time": 2.5
+			}
+		],
+		"source": "res://Assets/Anims/Muaythai/GLB/idle_sway/idle-472672.glb",
+		"source_animation": "idle-472672",
+		"source_rig": "Armature",
+		"source_sha256": "579de2c1376a5ec1f3a8abaf573f17e94a4ab26ae2ff9b50679cc8c966521ffd",
+		"target": "res://Scenes/Enemys/thug_mid.tscn",
+		"target_bones": 65,
+		"tracks": 195,
+		"yaw_degrees": -90.0
+	},
+	"library": "res://Assets/Anims/muay_thai_thug.tres",
+	"preserved_clips": [
+		"attack_back",
+		"defense",
+		"heavy_attack1",
+		"heavy_attack2",
+		"hit_heavy",
+		"idle",
+		"light_attack1",
+		"light_attack2",
+		"move_backward",
+		"move_forward",
+		"skill"
+	]
+}

@@ -1,4 +1,4 @@
-extends State
+extends "res://Scripts/StateMachine/Attacks/attack_playback_state.gd"
 class_name EnemyAttackLightState
 
 @export var idle_state: State
@@ -12,7 +12,7 @@ var _timer: float = 0.0
 
 
 func enter(payload: Variant = null) -> void:
-	super(payload)
+	start_attack(attack_duration)
 
 	_timer = 0.0
 
@@ -24,7 +24,7 @@ func enter(payload: Variant = null) -> void:
 	player.velocity.x = 0.0
 	player.velocity.z = 0.0
 
-	# NOTE: animation is already handled by base State via animation_name
+	# Playback is handled by start_attack using animation_name
 	# Make sure animation_name on this state is set to your light attack clip.
 
 
@@ -34,14 +34,13 @@ func process_physics(delta: float) -> State:
 		player.visuals.global_rotation.y = _locked_y
 
 	# Simple gravity + slide
-	player.velocity += player.get_gravity() * delta
-	player.move_and_slide()
+	move_attack(delta)
 
 	if not player.is_on_floor():
 		return fall_state
 
 	_timer += delta
-	if _timer >= attack_duration:
+	if _timer >= _attack_duration:
 		# Attack finished, go back to idle
 		return idle_state
 
